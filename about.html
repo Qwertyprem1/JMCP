@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — JMCP</title>
+  <meta
+    name="description"
+    content="About JMCP Valves: surface wellhead safety control panel, Christmas tree, and chemical skid supply and maintenance, plus work with Virgo and Needle Global."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,800;1,800&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%230041CD'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF'%3EJMCP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203" />
+</head>
+<body>
+  <!-- Custom 3D Reloading Screen: 3D Model + Remaining Time Only -->
+  <div class="jmcp-loader" id="jmcpLoader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="loader-box">
+      <canvas id="manifold3dCanvas" class="manifold-3d-canvas" width="640" height="260"></canvas>
+      <div class="loader-time-row">
+        <div class="loader-progress" aria-hidden="true">
+          <div class="loader-progress__bar" id="loaderProgressBar"></div>
+        </div>
+        <p class="loader-timer" id="loaderTimer">0%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="JMCP Valves Home">
+        <img src="assets/images/jmcp-valves-logo.png" alt="JMCP Valves" class="brand-logo__img" />
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <div class="nav-item">
+          <a href="products.html" class="nav-link">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown nav-dropdown--wide" role="menu" aria-label="Products Menu">
+            <a href="products.html" class="nav-dropdown__link nav-dropdown__all">All Valve Products &#8594;</a>
+            <a href="valve-details.html?valve=needle" class="nav-dropdown__link">Needle Valves</a>
+            <a href="valve-details.html?valve=ball" class="nav-dropdown__link">Ball Valves</a>
+            <a href="valve-details.html?valve=check" class="nav-dropdown__link">Check Valves</a>
+            <a href="valve-details.html?valve=dbb" class="nav-dropdown__link">DBB Valves</a>
+            <a href="valve-details.html?valve=sbb" class="nav-dropdown__link">SBB Valves</a>
+            <a href="valve-details.html?valve=gate" class="nav-dropdown__link">Gate Valves</a>
+            <a href="valve-details.html?valve=globe" class="nav-dropdown__link">Globe Valves</a>
+            <a href="valve-details.html?valve=butterfly" class="nav-dropdown__link">Butterfly Valves</a>
+            <a href="valve-details.html?valve=control" class="nav-dropdown__link">Control Valves</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a href="services.html" class="nav-link">Services <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
+          <div class="nav-dropdown" role="menu" aria-label="Services Menu">
+            <a href="services.html" class="nav-dropdown__link nav-dropdown__all">All Services &amp; Maintenance &#8594;</a>
+            <a href="services.html#whcp-service" class="nav-dropdown__link">Wellhead Control Panels (WHCP)</a>
+            <a href="services.html#tree-service" class="nav-dropdown__link">Christmas Tree Overhaul</a>
+            <a href="services.html#skid-service" class="nav-dropdown__link">Chemical Injection Skids</a>
+            <a href="services.html#workshop-testing" class="nav-dropdown__link">Field &amp; Workshop Testing</a>
+            <a href="request-service.html" class="nav-dropdown__link">Request Service / Inspection</a>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link is-active">About Us</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="services.html" class="nav-link">Services</a>
+      <a href="about.html" class="nav-link is-active">About Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Banner (inspired by valves.co.uk/about/) -->
+    <section class="about-hero">
+      <img
+        src="assets/images/hero-industrial.jpg"
+        alt="Surface wellhead piping and instrumentation inspection"
+        class="about-hero__bg"
+      />
+      <div class="about-hero__overlay"></div>
+      <div class="container">
+        <div class="about-hero__content">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>About Us</span>
+          </nav>
+          <h1 class="about-hero__title">About Us</h1>
+          <p class="about-hero__lead">
+            JMCP Valves supplies, refurbishes, and pressure-tests surface wellhead safety systems—supporting Wellhead Control Panels, API 6A Christmas Trees, and Chemical Injection Skids.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Editorial Background Split (inspired by valves.co.uk/about/ Our History) -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <h2 class="section-heading">Our Focus &amp; Workshop Operations</h2>
+          </div>
+        </div>
+
+        <div class="editorial-split">
+          <div class="editorial-prose">
+            <p>
+              Surface oil and gas production facilities depend on leak-tight wellhead isolation, responsive shutdown control panels, and continuous chemical injection. JMCP Valves was organized around a practical engineering goal: supplying reliable flow-control hardware and backing it with workshop overhaul and on-site maintenance.
+            </p>
+            <p>
+              Our technicians work across single-well and multi-well installations, handling everything from hydraulic logic diagnostics inside stainless control cabinets to master and wing gate valve seat lapping and metering pump calibration.
+            </p>
+          </div>
+
+          <div class="editorial-prose">
+            <p>
+              Every new assembly and refurbished valve passes through our pressure testing bay before leaving for site. We verify body and seat hydrostatic hold times up to 15,000 PSI, perform pneumatic nitrogen leak checks on 316 stainless steel tubing loops, and pre-charge hydraulic accumulators to target pressure.
+            </p>
+            <p>
+              JMCP Valves has delivered valve integration, actuator hookups, and high-pressure instrumentation packages alongside companies including <strong>Virgo</strong> and <strong>Needle Global</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Engineering Division Split (inspired by valves.co.uk/about/ milestone switcher) -->
+    <section class="section section--light" id="aboutDivisions">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <h2 class="section-heading">Equipment Divisions &amp; Technical Scope</h2>
+          </div>
+        </div>
+
+        <div class="division-tabs-bar">
+          <div class="division-tabs" role="tablist" aria-label="Equipment divisions">
+            <button type="button" class="division-tab is-active" role="tab" aria-selected="true">01 WHCP Systems</button>
+            <button type="button" class="division-tab" role="tab" aria-selected="false">02 Christmas Trees</button>
+            <button type="button" class="division-tab" role="tab" aria-selected="false">03 Chemical Skids</button>
+          </div>
+
+          <div class="division-nav-btns">
+            <button type="button" class="division-nav-btn" id="divisionPrevBtn" aria-label="Previous division">&#8592;</button>
+            <button type="button" class="division-nav-btn" id="divisionNextBtn" aria-label="Next division">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="division-split">
+          <div class="division-panel" aria-live="polite">
+            <span class="division-index" id="divisionIndex">01</span>
+            <h3 class="division-title" id="divisionTitle">Wellhead Control Panels (WHCP)</h3>
+            <div class="division-copy" id="divisionCopy">
+              <p>
+                JMCP Valves builds and maintains single-well and multi-well 316 stainless steel control panels rated up to 15,000 PSI hydraulic and 150 PSI pneumatic operating pressure.
+              </p>
+              <p>
+                Scope covers emergency and process shutdown (ESD/PSD) logic verification, Hi-Lo pressure sensor calibration, 3-way relay diagnostics, reservoir flushing, and nitrogen accumulator charging.
+              </p>
+            </div>
+          </div>
+
+          <div class="division-media">
+            <img
+              id="divisionImage"
+              src="assets/images/whcp-panel.jpg"
+              alt="Stainless steel Wellhead Control Panel inside testing bay"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supply, Testing & Capabilities (Open Editorial Columns) -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <h2 class="section-heading">Supply, Testing &amp; Field Capabilities</h2>
+          </div>
+        </div>
+
+        <div class="editorial-columns" style="margin-top:0; padding-top:0; border-top:0;">
+          <div class="editorial-block">
+            <h3 class="editorial-block__title">Workshop Assembly &amp; Hydrostatic Testing Bay</h3>
+            <p class="editorial-block__text">
+              Dedicated bench testing ensures each repaired valve, panel logic block, and dosing skid meets holding pressure before site installation.
+            </p>
+            <ul class="plain-list">
+              <li>Hydrostatic body and seat testing up to 15,000 PSI</li>
+              <li>Pneumatic nitrogen leak checks on 316 SST tubing loops</li>
+              <li>Accumulator nitrogen bladder charging and pressure gauge calibration</li>
+            </ul>
+          </div>
+
+          <div class="editorial-block">
+            <h3 class="editorial-block__title">Scheduled Field Preventive Maintenance</h3>
+            <p class="editorial-block__text">
+              Routine field visits identify seal wear, pilot drift, and pump loss of prime ahead of unplanned shutdowns.
+            </p>
+            <ul class="plain-list">
+              <li>ESD / PSD shutdown trip verification and fusible loop inspection</li>
+              <li>Christmas tree gate valve cavity flushing, greasing, and actuator timing</li>
+              <li>Chemical skid graduated cylinder drawdown checks and PRV bench testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Companies We Have Worked With -->
+    <section class="section section--light" id="companiesWorked">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__text">
+            <h2 class="section-heading">Companies We Have Worked With</h2>
+            <p class="section-lead">
+              Explore how JMCP Valves connects partner OEM hardware with workshop integration, pressure testing, and site equipment packages alongside Virgo and Needle Global.
+            </p>
+          </div>
+        </div>
+
+        <div class="partner-graph" id="partnerGraph">
+          <div class="partner-graph__toolbar">
+            <div class="partner-graph__filters" role="group" aria-label="Filter connected partner path">
+              <button type="button" class="partner-filter-btn is-active" data-filter="all">All Connections</button>
+              <button type="button" class="partner-filter-btn" data-filter="partner-virgo">Virgo</button>
+              <button type="button" class="partner-filter-btn" data-filter="partner-needle">Needle Global</button>
+              <button type="button" class="partner-filter-btn" data-filter="hub-jmcp">JMCP Test &amp; Integration</button>
+            </div>
+            <span class="partner-graph__hint">Select any company or equipment node to trace how work connects</span>
+          </div>
+
+          <div class="partner-graph__canvas" id="partnerGraphCanvas">
+            <svg class="partner-graph__svg" id="partnerGraphSvg" aria-hidden="true"></svg>
+            <div class="partner-graph__labels" id="partnerGraphLabels" aria-hidden="true"></div>
+
+            <div class="partner-graph__grid">
+              <div class="graph-stage">
+                <p class="graph-stage__heading">1. Partners (Who)</p>
+                <button type="button" class="graph-node" data-node="partner-virgo">
+                  <span class="graph-node__tag">Industry Partner</span>
+                  <strong class="graph-node__title">Virgo</strong>
+                  <span class="graph-node__sub">Valves &amp; Actuated Flow Control</span>
+                  <span class="graph-node__note">Actuated ball/gate packages &amp; tree isolation hardware</span>
+                </button>
+
+                <button type="button" class="graph-node" data-node="partner-needle">
+                  <span class="graph-node__tag">Industry Partner</span>
+                  <strong class="graph-node__title">Needle Global</strong>
+                  <span class="graph-node__sub">Instrumentation Valves &amp; Tubing</span>
+                  <span class="graph-node__note">High-pressure needle, DBB valves &amp; 316L tubing loops</span>
+                </button>
+              </div>
+
+              <div class="graph-stage">
+                <p class="graph-stage__heading">2. How JMCP Connects</p>
+                <button type="button" class="graph-node graph-node--hub" data-node="hub-jmcp">
+                  <span class="graph-node__tag">JMCP Coordination Bay</span>
+                  <strong class="graph-node__title">JMCP Valves Workshop &amp; Field Integration</strong>
+                  <span class="graph-node__sub">Integration, Overhaul &amp; 15,000 PSI Hydro Testing</span>
+                  <span class="graph-node__note">Actuator hookups, seat lapping, logic checks &amp; witnessed hold verification</span>
+                </button>
+              </div>
+
+              <div class="graph-stage">
+                <p class="graph-stage__heading">3. Connected Site Systems</p>
+                <button type="button" class="graph-node" data-node="sys-whcp">
+                  <span class="graph-node__tag">Surface Safety System</span>
+                  <strong class="graph-node__title">Wellhead Control Panels (WHCP)</strong>
+                  <span class="graph-node__sub">ESD / PSD Shutdown &amp; Pilot Loops</span>
+                  <span class="graph-node__note">Virgo actuation hookups + Needle Global 316 SST control tubing</span>
+                </button>
+
+                <button type="button" class="graph-node" data-node="sys-tree">
+                  <span class="graph-node__tag">API 6A Wellhead</span>
+                  <strong class="graph-node__title">Christmas Tree Assemblies</strong>
+                  <span class="graph-node__sub">2,000 – 15,000 PSI Isolation</span>
+                  <span class="graph-node__note">Master/wing gate servicing, cavity greasing &amp; SSV timing with Virgo</span>
+                </button>
+
+                <button type="button" class="graph-node" data-node="sys-skid">
+                  <span class="graph-node__tag">Dosing Package</span>
+                  <strong class="graph-node__title">Chemical Injection Skids</strong>
+                  <span class="graph-node__sub">Up to 10,000 PSI Dosing Loops</span>
+                  <span class="graph-node__note">Metering pump calibration &amp; Needle Global DBB/needle isolation</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="partner-graph__detail" aria-live="polite">
+            <div class="partner-graph__detail-head">
+              <div>
+                <p class="partner-graph__chain" id="partnerDetailChain">Virgo + Needle Global &#8594; JMCP Workshop &amp; Hydro Test Bay &#8594; WHCP, Christmas Trees &amp; Chemical Skids</p>
+                <h3 class="partner-graph__detail-title" id="partnerDetailTitle">Connected Collaboration Network Overview</h3>
+              </div>
+              <a href="request-service.html" class="text-link">Request Coordinated Support &#8594;</a>
+            </div>
+            <p class="partner-graph__detail-desc" id="partnerDetailDesc">
+              JMCP Valves bridges partner valve supply with workshop assembly, actuator calibration, and 15,000 PSI hydrostatic pressure testing across surface wellhead control panels, API 6A Christmas trees, and chemical injection skids.
+            </p>
+            <div class="partner-graph__chips" id="partnerDetailScope">
+              <span class="partner-scope-chip">Actuated Flow Control</span>
+              <span class="partner-scope-chip">High-Pressure Needle &amp; DBB Isolation</span>
+              <span class="partner-scope-chip">316L Stainless Tubing Hookups</span>
+              <span class="partner-scope-chip">Witnessed Hydrostatic Testing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-columns" style="margin-top:2.25rem; padding-top:2rem; border-top:1px solid var(--gray-200);">
+          <div class="editorial-block">
+            <h3 class="editorial-block__title">Virgo</h3>
+            <p class="editorial-block__subtitle">Valves &amp; Actuated Flow Control</p>
+            <p class="editorial-block__text">
+              Equipment supply and servicing coordination covering actuated valves, Christmas tree isolation assemblies, and surface control panel hookups.
+            </p>
+          </div>
+
+          <div class="editorial-block">
+            <h3 class="editorial-block__title">Needle Global</h3>
+            <p class="editorial-block__subtitle">Instrumentation Valves &amp; Tubing Systems</p>
+            <p class="editorial-block__text">
+              Supply and maintenance work involving high-pressure needle valves, double-block-and-bleed isolation assemblies, and stainless tubing loops across panels and chemical skids.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contained Industrial CTA Banner (inspired by valves.co.uk/about/) -->
+    <section class="section section--white">
+      <div class="container">
+        <div class="cta-banner">
+          <img
+            src="assets/images/hero-industrial.jpg"
+            alt="JMCP Valves wellhead maintenance support"
+            class="cta-banner__bg"
+            loading="lazy"
+          />
+          <div class="cta-banner__overlay"></div>
+          <div class="cta-banner__content">
+            <div>
+              <h2 class="cta-banner__title">Discuss Your Supply or Maintenance Requirements</h2>
+              <p class="cta-banner__text">
+                Email <a href="mailto:sales@jmcpvalves.example" style="color:#ffffff; text-decoration:underline;">sales@jmcpvalves.example</a>, call <a href="tel:+10000000000" style="color:#ffffff; text-decoration:underline;">+1 (000) 000-0000</a>, or use the Request Service button to submit equipment specifications.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="request-service.html" class="floating-service-btn">Request Service</a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/images/jmcp-valves-logo.png" alt="JMCP Valves" class="footer-logo" />
+          <p class="footer-blurb">
+            JMCP Valves is an industrial supplier and maintenance specialist for surface wellhead safety systems—handling new equipment builds, valve refurbishment, hydrostatic body/seat pressure testing up to 15,000 PSI, and scheduled field preventive maintenance.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Products</h3>
+          <ul class="footer-list footer-list--two-col">
+            <li><a href="valve-details.html?valve=needle">Needle Valves</a></li>
+            <li><a href="valve-details.html?valve=ball">Ball Valves</a></li>
+            <li><a href="valve-details.html?valve=check">Check Valves</a></li>
+            <li><a href="valve-details.html?valve=dbb">DBB Valves</a></li>
+            <li><a href="valve-details.html?valve=sbb">SBB Valves</a></li>
+            <li><a href="valve-details.html?valve=gate">Gate Valves</a></li>
+            <li><a href="valve-details.html?valve=globe">Globe Valves</a></li>
+            <li><a href="valve-details.html?valve=butterfly">Butterfly Valves</a></li>
+            <li><a href="valve-details.html?valve=control">Control Valves</a></li>
+            <li><a href="products.html">All Products &#8594;</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Supply &amp; Maintenance Scope</h3>
+          <ul class="footer-list">
+            <li><a href="services.html#whcp-service">Wellhead Control Panels (Hydraulic &amp; Pneumatic ESD/PSD)</a></li>
+            <li><a href="services.html#tree-service">API 6A Christmas Tree Gate Valves, Chokes &amp; SSV Actuators</a></li>
+            <li><a href="services.html#skid-service">Chemical Injection Skids &amp; Metering Pump Calibration</a></li>
+            <li><a href="products.html">316 / 316L Stainless Needle, DBB &amp; SBB Instrumentation Valves</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact &amp; Workshop Details</h3>
+          <ul class="footer-list">
+            <li>Email: <a href="mailto:sales@jmcpvalves.example">sales@jmcpvalves.example</a></li>
+            <li>Workshop &amp; Test Bay: Add your workshop or office address</li>
+            <li>Service Hours: Mon – Sat, 08:00 – 18:00 (Field Shutdown Support)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/manifold-3d.js?v=20261203"></script>
+  <script src="assets/js/app.js?v=20261203"></script>
+</body>
+</html>

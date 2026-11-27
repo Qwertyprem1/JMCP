@@ -1,0 +1,12 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+*.log
+
+# Node / local dev environments (if added later)
+node_modules/
+.vscode/
+.idea/

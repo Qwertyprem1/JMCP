@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="Swagelok logo">
-  <g transform="translate(4,10)">
-    <rect x="0" y="2" width="12" height="28" rx="2" fill="#004D9E"/>
-    <polygon points="14,6 28,16 14,26" fill="#0091BA"/>
-  </g>
-  <text x="40" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" letter-spacing="0.2" fill="#004D9E">Swagelok</text>
-</svg>

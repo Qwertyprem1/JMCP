@@ -15,7 +15,7 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%230041CD'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF'%3EJMCP%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261204" />
 </head>
 <body>
   <!-- Custom 3D Reloading Screen -->
@@ -138,20 +138,18 @@
             Equipment &amp; Maintenance Request Form
           </h2>
 
-          <!--
-            Frontend Netlify Forms configuration:
-            Add your Netlify form key/name or custom form endpoint attribute below if required.
-          -->
           <form
             id="inquiryForm"
             name="jmcp-service-input"
             method="POST"
+            action="/"
             data-netlify="true"
             netlify-honeypot="bot-field"
           >
             <input type="hidden" name="form-name" value="jmcp-service-input" />
-            <p class="sr-only">
-              <label>Leave this field empty: <input name="bot-field" /></label>
+            <input type="hidden" id="formSubject" name="subject" value="New JMCP Valves Service / Equipment Request" />
+            <p class="sr-only" hidden aria-hidden="true">
+              <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
             </p>
 
             <div class="form-grid">
@@ -294,7 +292,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/manifold-3d.js?v=20261203"></script>
-  <script src="assets/js/app.js?v=20261203"></script>
+  <script src="assets/js/manifold-3d.js?v=20261204"></script>
+  <script src="assets/js/app.js?v=20261204"></script>
 </body>
 </html>

@@ -906,19 +906,34 @@
         return;
       }
 
+      const formNameInput = form.querySelector('input[name="form-name"]');
+      const formNameVal = form.getAttribute("name") || "jmcp-service-input";
+      if (formNameInput) formNameInput.value = formNameVal;
+
+      const equipEl = document.getElementById("equipmentType");
+      const compEl = document.getElementById("companyName");
+      const equipPreview = String(equipEl?.value || "").trim();
+      const compPreview = String(compEl?.value || "").trim();
+      const subjectLine = `JMCP Service Request: ${equipPreview || "Equipment"} — ${compPreview || "Client"}`;
+      const subjectInput = document.getElementById("formSubject");
+      if (subjectInput) subjectInput.value = subjectLine;
+
       const formData = new FormData(form);
-      const company = String(formData.get("companyName") || "").trim();
-      const equip = String(formData.get("equipmentType") || "").trim();
+      const company = String(formData.get("companyName") || compPreview).trim();
+      const equip = String(formData.get("equipmentType") || equipPreview).trim();
 
       if (submitBtn) submitBtn.disabled = true;
 
-      if (!isLocalPreview && window.location.protocol.startsWith("http")) {
-        try {
+      try {
+        if (!isLocalPreview && window.location.protocol.startsWith("http")) {
           const encoded = new URLSearchParams();
           for (const [k, v] of formData.entries()) {
             encoded.append(k, String(v));
           }
-          const res = await fetch("/", {
+          encoded.set("form-name", formNameVal);
+          encoded.set("subject", subjectLine);
+          const postTarget = form.getAttribute("action") || "/";
+          const res = await fetch(postTarget, {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: encoded.toString(),
@@ -930,28 +945,30 @@
             receiptTitle.textContent = "Service Request Sent";
             receiptBody.textContent = `Thank you. Your inquiry for ${equip} (${company}) has been received by JMCP Valves.`;
             receipt.hidden = false;
+            receipt.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
           }
           form.reset();
           resetAllSelectDisplays();
-        } catch {
+        } else {
           if (receipt && receiptTitle && receiptBody) {
-            receiptTitle.textContent = "Submission Error";
-            receiptBody.textContent =
-              "Your request could not be sent right now. Please email sales@jmcpvalves.example or try again shortly.";
+            receiptTitle.textContent = "Request Validated";
+            receiptBody.textContent = `Your inquiry for ${equip} (${company}) has been validated in preview mode and is ready for live submission once published.`;
             receipt.hidden = false;
+            receipt.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
           }
+          form.reset();
+          resetAllSelectDisplays();
         }
-      } else {
+      } catch {
         if (receipt && receiptTitle && receiptBody) {
-          receiptTitle.textContent = "Request Validated";
-          receiptBody.textContent = `Your inquiry for ${equip} (${company}) has been validated in preview mode and is ready for submission once published.`;
+          receiptTitle.textContent = "Submission Error";
+          receiptBody.textContent =
+            "Your request could not be sent right now. Please email sales@jmcpvalves.example or try again shortly.";
           receipt.hidden = false;
         }
-        form.reset();
-        resetAllSelectDisplays();
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      if (submitBtn) submitBtn.disabled = false;
     });
   }
 })();

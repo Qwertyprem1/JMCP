@@ -2144,7 +2144,7 @@ textarea.form-control {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.35rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 0;
 }
 
 .goal-vision-card {
@@ -2181,39 +2181,6 @@ textarea.form-control {
   font-size: 0.96rem;
   line-height: 1.62;
   color: var(--text-dark);
-}
-
-.journey-location-strip {
-  background-color: var(--bg-white);
-  border: 1px solid var(--gray-200);
-  border-top: 2px solid var(--gray-300);
-  border-radius: var(--radius-sm);
-  padding: 1.25rem 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.5rem;
-}
-
-.journey-location-strip__info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.journey-location-strip__info strong {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 800;
-  color: var(--black);
-}
-
-.journey-location-strip__info span {
-  font-size: 0.94rem;
-  color: var(--text-muted);
-  line-height: 1.5;
 }
 
 @media (min-width: 768px) {

@@ -38,7 +38,7 @@
     needle: {
       id: "needle",
       name: "Needle Valves",
-      image: "assets/images/valve-needle.jpg?v=20261208",
+      image: "assets/images/valve-needle.jpg?v=20261209",
       standards: "ANSI/ASME B16.34, NACE MR-01-75, EN10204 3.1B, BS12266.1",
       summary:
         "High-pressure barstock and angle instrumentation needle valves featuring a non-rotating tip, dynamic stem seal, and metal-to-metal body-to-bonnet joint rated up to 10,000 PSI.",
@@ -271,7 +271,7 @@
     ball: {
       id: "ball",
       name: "Ball Valves",
-      image: "assets/images/valve-ball.jpg?v=20261208",
+      image: "assets/images/valve-ball.jpg?v=20261209",
       standards: "ASME B16.34, API 6D / ISO 14313, Fire Safe ISO 10497, NACE MR-01-75",
       summary:
         "2-piece and 3-piece quarter-turn instrumentation and process ball valves with anti-blowout stem, anti-static design, and positive-stop handles up to 10,000 PSI.",
@@ -546,7 +546,7 @@
     check: {
       id: "check",
       name: "Check Valves",
-      image: "assets/images/valve-check.jpg?v=20261208",
+      image: "assets/images/valve-check.jpg?v=20261209",
       standards: "ASME B16.34, NACE MR-01-75, BS12266.1",
       summary:
         "2-piece round and hex inline non-return check valves featuring a self-centring piston and guided spring with 6 PSI (±30%) minimum cracking pressure.",
@@ -652,7 +652,7 @@
     dbb: {
       id: "dbb",
       name: "DBB Valves (Double Block & Bleed)",
-      image: "assets/images/valve-dbb.jpg?v=20261208",
+      image: "assets/images/valve-dbb.jpg?v=20261209",
       standards: "ASME B16.34, ASME B16.5 (MF DBB), API 6D Fire Safe, NACE MR-01-75",
       summary:
         "Integral Double Block and Bleed valve assemblies combining primary isolation, secondary isolation, and a central bleed/vent port in one leak-minimized body.",
@@ -789,7 +789,7 @@
     sbb: {
       id: "sbb",
       name: "SBB Valves (Single Block & Bleed)",
-      image: "assets/images/valve-sbb.jpg?v=20261208",
+      image: "assets/images/valve-sbb.jpg?v=20261209",
       standards: "ASME B16.34, API 6D Fire Safe, NACE MR-01-75",
       summary:
         "Compact Single Block and Bleed valves combining a single primary isolation boundary (ball or needle) with an integral bleed/vent port for gauge and transmitter isolation.",
@@ -924,7 +924,7 @@
     gate: {
       id: "gate",
       name: "Gate Valves",
-      image: "assets/images/valve-gate.jpg?v=20261208",
+      image: "assets/images/valve-gate.jpg?v=20261209",
       standards: "API 600, API 602, API 6A, ASME B16.34, NACE MR-01-75",
       summary:
         "Heavy-duty bolted-bonnet OS&Y rising-stem wedge and API 6A slab thru-conduit gate valves for full-bore bi-directional shut-off and minimum line pressure drop.",
@@ -1041,7 +1041,7 @@
     globe: {
       id: "globe",
       name: "Globe Valves",
-      image: "assets/images/valve-globe.jpg?v=20261208",
+      image: "assets/images/valve-globe.jpg?v=20261209",
       standards: "BS 1873, ASME B16.34, API 623, NACE MR-01-75",
       summary:
         "Bolted-bonnet T-pattern, Y-pattern, and bellows-sealed globe valves built for linear throttling accuracy, frequent cycling, and repeatable tight shut-off.",
@@ -1154,7 +1154,7 @@
     butterfly: {
       id: "butterfly",
       name: "Butterfly Valves",
-      image: "assets/images/valve-butterfly.jpg?v=20261208",
+      image: "assets/images/valve-butterfly.jpg?v=20261209",
       standards: "API 609 Category B, ISO 5752, API 607 Fire Safe, NACE MR-01-75",
       summary:
         "High-performance triple-offset metal-seated, double-offset RTFE, and concentric wafer/lug butterfly valves for compact high-Cv isolation and flow modulation.",
@@ -1271,7 +1271,7 @@
     control: {
       id: "control",
       name: "Control Valves",
-      image: "assets/images/valve-control.jpg?v=20261208",
+      image: "assets/images/valve-control.jpg?v=20261209",
       standards: "IEC 60534, ISA-75.08, ASME B16.34, ANSI/FCI 70-2 Class IV/VI",
       summary:
         "Pneumatic spring-diaphragm actuated single-seated and cage-guided globe control valves for stable process pressure, level, and chemical dosing modulation.",

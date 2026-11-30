@@ -6,7 +6,7 @@
   <title>About Us — JMCP</title>
   <meta
     name="description"
-    content="About JMCP Valves: surface wellhead safety control panel, Christmas tree, and chemical skid supply and maintenance, plus work with Virgo and Needle Global."
+    content="About JMCP Valves: surface wellhead safety control panels (WHCP), API 6A Christmas trees, chemical injection skids, and multi-OEM valve maintenance."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,7 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%230041CD'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF'%3EJMCP%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261204" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261206" />
 </head>
 <body>
   <!-- Custom 3D Reloading Screen: 3D Model + Remaining Time Only -->
@@ -132,7 +132,7 @@
               Every new assembly and refurbished valve passes through our pressure testing bay before leaving for site. We verify body and seat hydrostatic hold times up to 15,000 PSI, perform pneumatic nitrogen leak checks on 316 stainless steel tubing loops, and pre-charge hydraulic accumulators to target pressure.
             </p>
             <p>
-              JMCP Valves has delivered valve integration, actuator hookups, and high-pressure instrumentation packages alongside companies including <strong>Virgo</strong> and <strong>Needle Global</strong>.
+              JMCP Valves delivers valve integration, actuator hookups, and high-pressure instrumentation packages across equipment from leading OEM and MRO organizations including Proserv, Petronash, SLB (Cameron), TechnipFMC, Score Group, Flowserve, Emerson, Swagelok, Parker, Milton Roy, and LEWA.
             </p>
           </div>
         </div>
@@ -231,76 +231,126 @@
           <div class="section-header__text">
             <h2 class="section-heading">Companies We Have Worked With</h2>
             <p class="section-lead">
-              Explore how JMCP Valves connects partner OEM hardware with workshop integration, pressure testing, and site equipment packages alongside Virgo and Needle Global.
+              Explore our connected ecosystem across <strong>01 WHCP Systems</strong>, <strong>02 Christmas Trees</strong>, and <strong>03 Chemical Skids</strong>—combining directed hardware integration flows (&rarr;) with undirected joint maintenance and field turnaround coordination (&mdash;).
             </p>
           </div>
         </div>
 
         <div class="partner-graph" id="partnerGraph">
           <div class="partner-graph__toolbar">
-            <div class="partner-graph__filters" role="group" aria-label="Filter connected partner path">
+            <div class="partner-graph__filters" role="group" aria-label="Filter connected collaboration network">
               <button type="button" class="partner-filter-btn is-active" data-filter="all">All Connections</button>
-              <button type="button" class="partner-filter-btn" data-filter="partner-virgo">Virgo</button>
-              <button type="button" class="partner-filter-btn" data-filter="partner-needle">Needle Global</button>
-              <button type="button" class="partner-filter-btn" data-filter="hub-jmcp">JMCP Test &amp; Integration</button>
+              <button type="button" class="partner-filter-btn" data-filter="directed">Directed (Supply &rarr; Test)</button>
+              <button type="button" class="partner-filter-btn" data-filter="undirected">Undirected (Peer MRO &mdash;)</button>
+              <button type="button" class="partner-filter-btn" data-filter="sys-whcp">01 WHCP Systems</button>
+              <button type="button" class="partner-filter-btn" data-filter="sys-tree">02 Christmas Trees</button>
+              <button type="button" class="partner-filter-btn" data-filter="sys-skid">03 Chemical Skids</button>
             </div>
-            <span class="partner-graph__hint">Select any company or equipment node to trace how work connects</span>
+            <div class="partner-graph__legend" aria-label="Graph edge legend">
+              <span class="legend-item legend-item--directed"><span></span>Directed (&rarr;): Supply &amp; Integration</span>
+              <span class="legend-item legend-item--undirected"><span></span>Undirected (&mdash;): Joint MRO &amp; Interlock</span>
+            </div>
           </div>
 
           <div class="partner-graph__canvas" id="partnerGraphCanvas">
             <svg class="partner-graph__svg" id="partnerGraphSvg" aria-hidden="true"></svg>
             <div class="partner-graph__labels" id="partnerGraphLabels" aria-hidden="true"></div>
 
-            <div class="partner-graph__grid">
-              <div class="graph-stage">
-                <p class="graph-stage__heading">1. Partners (Who)</p>
-                <button type="button" class="graph-node" data-node="partner-virgo">
-                  <span class="graph-node__tag">Industry Partner</span>
-                  <strong class="graph-node__title">Virgo</strong>
-                  <span class="graph-node__sub">Valves &amp; Actuated Flow Control</span>
-                  <span class="graph-node__note">Actuated ball/gate packages &amp; tree isolation hardware</span>
-                </button>
+            <div class="partner-graph__grid partner-graph__grid--tiered">
+              <div class="graph-stage graph-stage--companies">
+                <p class="graph-stage__heading">1. OEM &amp; Valve Maintenance Companies Connected Across Our Scopes</p>
+                <div class="graph-companies-grid">
+                  <button type="button" class="graph-node" data-node="co-proserv" data-row="0" data-col="0">
+                    <span class="graph-node__tag">01 WHCP Systems</span>
+                    <strong class="graph-node__title">Proserv</strong>
+                    <span class="graph-node__sub">Control Panels &amp; HPUs</span>
+                    <span class="graph-node__note">Pneumatic/hydraulic WHCP logic &amp; brownfield upgrades</span>
+                  </button>
 
-                <button type="button" class="graph-node" data-node="partner-needle">
-                  <span class="graph-node__tag">Industry Partner</span>
-                  <strong class="graph-node__title">Needle Global</strong>
-                  <span class="graph-node__sub">Instrumentation Valves &amp; Tubing</span>
-                  <span class="graph-node__note">High-pressure needle, DBB valves &amp; 316L tubing loops</span>
-                </button>
+                  <button type="button" class="graph-node" data-node="co-petronash" data-row="0" data-col="1">
+                    <span class="graph-node__tag">01 WHCP &bull; 03 Skids</span>
+                    <strong class="graph-node__title">Petronash</strong>
+                    <span class="graph-node__sub">WHCP &amp; Chemical Skids</span>
+                    <span class="graph-node__note">Engineered wellhead cabinets &amp; multi-point dosing packages</span>
+                  </button>
+
+                  <button type="button" class="graph-node" data-node="co-slb" data-row="0" data-col="2">
+                    <span class="graph-node__tag">01 WHCP &bull; 02 Trees</span>
+                    <strong class="graph-node__title">SLB (Cameron)</strong>
+                    <span class="graph-node__sub">Surface Wellhead &amp; Safety</span>
+                    <span class="graph-node__note">API 6A gates, SSV/SCSSV actuators &amp; surface control</span>
+                  </button>
+
+                  <button type="button" class="graph-node" data-node="co-technip" data-row="0" data-col="3">
+                    <span class="graph-node__tag">02 Christmas Trees</span>
+                    <strong class="graph-node__title">TechnipFMC</strong>
+                    <span class="graph-node__sub">API 6A Wellhead &amp; Chokes</span>
+                    <span class="graph-node__note">Master/wing gate servicing, chokes &amp; unihead assemblies</span>
+                  </button>
+
+                  <button type="button" class="graph-node" data-node="co-score" data-row="1" data-col="0">
+                    <span class="graph-node__tag">Valve MRO Partner</span>
+                    <strong class="graph-node__title">Score Group</strong>
+                    <span class="graph-node__sub">Valve Overhaul &amp; Integrity</span>
+                    <span class="graph-node__note">Recertification, seat lapping &amp; 15,000 PSI diagnostics</span>
+                  </button>
+
+                  <button type="button" class="graph-node" data-node="co-flowserve" data-row="1" data-col="1">
+                    <span class="graph-node__tag">Process &amp; Safety Valves</span>
+                    <strong class="graph-node__title">Flowserve &amp; Emerson</strong>
+                    <span class="graph-node__sub">Actuators, Pilots &amp; Control</span>
+                    <span class="graph-node__note">Lifecycle servicing on control, relief &amp; ESD valve assemblies</span>
+                  </button>
+
+                  <button type="button" class="graph-node" data-node="co-swagelok" data-row="1" data-col="2">
+                    <span class="graph-node__tag">Instrumentation Valves</span>
+                    <strong class="graph-node__title">Swagelok &amp; Parker</strong>
+                    <span class="graph-node__sub">Needle, Ball, DBB &amp; Tubing</span>
+                    <span class="graph-node__note">10,000 PSI needle, SBB/DBB manifolds &amp; 316L ferruling</span>
+                  </button>
+
+                  <button type="button" class="graph-node" data-node="co-milton" data-row="1" data-col="3">
+                    <span class="graph-node__tag">03 Chemical Skids</span>
+                    <strong class="graph-node__title">Milton Roy &amp; LEWA</strong>
+                    <span class="graph-node__sub">API 675 Metering Pumps</span>
+                    <span class="graph-node__note">Plunger/diaphragm rebuilds, drawdown &amp; check valve repair</span>
+                  </button>
+                </div>
               </div>
 
-              <div class="graph-stage">
-                <p class="graph-stage__heading">2. How JMCP Connects</p>
+              <div class="graph-stage graph-stage--hub">
+                <p class="graph-stage__heading">2. Central Integration &amp; 15,000 PSI Test Bay</p>
                 <button type="button" class="graph-node graph-node--hub" data-node="hub-jmcp">
-                  <span class="graph-node__tag">JMCP Coordination Bay</span>
-                  <strong class="graph-node__title">JMCP Valves Workshop &amp; Field Integration</strong>
-                  <span class="graph-node__sub">Integration, Overhaul &amp; 15,000 PSI Hydro Testing</span>
-                  <span class="graph-node__note">Actuator hookups, seat lapping, logic checks &amp; witnessed hold verification</span>
+                  <span class="graph-node__tag">JMCP Coordination Hub</span>
+                  <strong class="graph-node__title">JMCP Valves Workshop, Calibration &amp; Field Maintenance Crew</strong>
+                  <span class="graph-node__sub">Cross-Vendor Overhaul &bull; Seat Lapping &bull; Nitrogen Pre-Charge &bull; Witnessed Hydro Hold</span>
                 </button>
               </div>
 
-              <div class="graph-stage">
-                <p class="graph-stage__heading">3. Connected Site Systems</p>
-                <button type="button" class="graph-node" data-node="sys-whcp">
-                  <span class="graph-node__tag">Surface Safety System</span>
-                  <strong class="graph-node__title">Wellhead Control Panels (WHCP)</strong>
-                  <span class="graph-node__sub">ESD / PSD Shutdown &amp; Pilot Loops</span>
-                  <span class="graph-node__note">Virgo actuation hookups + Needle Global 316 SST control tubing</span>
-                </button>
+              <div class="graph-stage graph-stage--systems">
+                <p class="graph-stage__heading">3. Connected Field Systems (Directed Commissioning &amp; Undirected System Sync)</p>
+                <div class="graph-systems-grid">
+                  <button type="button" class="graph-node" data-node="sys-whcp">
+                    <span class="graph-node__tag">01 Scope</span>
+                    <strong class="graph-node__title">01 WHCP Systems</strong>
+                    <span class="graph-node__sub">ESD / PSD Shutdown Panels</span>
+                    <span class="graph-node__note">Proserv, Petronash &amp; SLB logic panels + Swagelok/Parker loops</span>
+                  </button>
 
-                <button type="button" class="graph-node" data-node="sys-tree">
-                  <span class="graph-node__tag">API 6A Wellhead</span>
-                  <strong class="graph-node__title">Christmas Tree Assemblies</strong>
-                  <span class="graph-node__sub">2,000 – 15,000 PSI Isolation</span>
-                  <span class="graph-node__note">Master/wing gate servicing, cavity greasing &amp; SSV timing with Virgo</span>
-                </button>
+                  <button type="button" class="graph-node" data-node="sys-tree">
+                    <span class="graph-node__tag">02 Scope</span>
+                    <strong class="graph-node__title">02 Christmas Trees</strong>
+                    <span class="graph-node__sub">API 6A (2K–15K PSI)</span>
+                    <span class="graph-node__note">SLB, TechnipFMC, NOV &amp; Score gate/actuator maintenance</span>
+                  </button>
 
-                <button type="button" class="graph-node" data-node="sys-skid">
-                  <span class="graph-node__tag">Dosing Package</span>
-                  <strong class="graph-node__title">Chemical Injection Skids</strong>
-                  <span class="graph-node__sub">Up to 10,000 PSI Dosing Loops</span>
-                  <span class="graph-node__note">Metering pump calibration &amp; Needle Global DBB/needle isolation</span>
-                </button>
+                  <button type="button" class="graph-node" data-node="sys-skid">
+                    <span class="graph-node__tag">03 Scope</span>
+                    <strong class="graph-node__title">03 Chemical Skids</strong>
+                    <span class="graph-node__sub">API 675 Injection Packages</span>
+                    <span class="graph-node__note">Milton Roy, LEWA, Petronash pumps + DBB/check/relief calibration</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -308,37 +358,45 @@
           <div class="partner-graph__detail" aria-live="polite">
             <div class="partner-graph__detail-head">
               <div>
-                <p class="partner-graph__chain" id="partnerDetailChain">Virgo + Needle Global &#8594; JMCP Workshop &amp; Hydro Test Bay &#8594; WHCP, Christmas Trees &amp; Chemical Skids</p>
-                <h3 class="partner-graph__detail-title" id="partnerDetailTitle">Connected Collaboration Network Overview</h3>
+                <p class="partner-graph__chain" id="partnerDetailChain">8 Industry OEM / MRO Companies &harr; JMCP Workshop &amp; Test Bay &rarr; 01 WHCP, 02 Christmas Trees &amp; 03 Chemical Skids</p>
+                <h3 class="partner-graph__detail-title" id="partnerDetailTitle">Connected Multi-Company Collaboration Network</h3>
               </div>
               <a href="request-service.html" class="text-link">Request Coordinated Support &#8594;</a>
             </div>
             <p class="partner-graph__detail-desc" id="partnerDetailDesc">
-              JMCP Valves bridges partner valve supply with workshop assembly, actuator calibration, and 15,000 PSI hydrostatic pressure testing across surface wellhead control panels, API 6A Christmas trees, and chemical injection skids.
+              JMCP Valves maintains, calibrates, and integrates valves, actuators, pumps, and stainless tubing across multi-vendor oilfield systems—connecting OEM hardware and peer maintenance partners cleanly into site-ready WHCP, Christmas tree, and chemical skid installations.
             </p>
             <div class="partner-graph__chips" id="partnerDetailScope">
-              <span class="partner-scope-chip">Actuated Flow Control</span>
-              <span class="partner-scope-chip">High-Pressure Needle &amp; DBB Isolation</span>
-              <span class="partner-scope-chip">316L Stainless Tubing Hookups</span>
-              <span class="partner-scope-chip">Witnessed Hydrostatic Testing</span>
+              <span class="partner-scope-chip">Directed: OEM Supply &rarr; Hydro Testing</span>
+              <span class="partner-scope-chip">Undirected: Peer MRO &amp; Field Sync</span>
+              <span class="partner-scope-chip">API 6A Gate, SSV &amp; Choke Overhaul</span>
+              <span class="partner-scope-chip">API 675 Pump &amp; DBB Calibration</span>
             </div>
           </div>
         </div>
 
         <div class="editorial-columns" style="margin-top:2.25rem; padding-top:2rem; border-top:1px solid var(--gray-200);">
           <div class="editorial-block">
-            <h3 class="editorial-block__title">Virgo</h3>
-            <p class="editorial-block__subtitle">Valves &amp; Actuated Flow Control</p>
+            <h3 class="editorial-block__title">01 WHCP Systems Ecosystem</h3>
+            <p class="editorial-block__subtitle">Proserv, Petronash, SLB, INTECH &amp; Emerson</p>
             <p class="editorial-block__text">
-              Equipment supply and servicing coordination covering actuated valves, Christmas tree isolation assemblies, and surface control panel hookups.
+              Workshop assembly, ESD/PSD logic testing, Hi-Lo pilot calibration, reservoir flushing, and 316L tubing hookups using Swagelok and Parker high-pressure fittings.
             </p>
           </div>
 
           <div class="editorial-block">
-            <h3 class="editorial-block__title">Needle Global</h3>
-            <p class="editorial-block__subtitle">Instrumentation Valves &amp; Tubing Systems</p>
+            <h3 class="editorial-block__title">02 Christmas Trees &amp; Valve MRO</h3>
+            <p class="editorial-block__subtitle">TechnipFMC, SLB (Cameron), Baker Hughes, NOV &amp; Score Group</p>
             <p class="editorial-block__text">
-              Supply and maintenance work involving high-pressure needle valves, double-block-and-bleed isolation assemblies, and stainless tubing loops across panels and chemical skids.
+              API 6A master, wing, swab, and choke valve refurbishment, seat lapping, stem repacking, SSV/USV actuator servicing, and witnessed hydrostatic certification up to 15,000 PSI.
+            </p>
+          </div>
+
+          <div class="editorial-block">
+            <h3 class="editorial-block__title">03 Chemical Skids &amp; Flow Control</h3>
+            <p class="editorial-block__subtitle">Milton Roy, LEWA, Pulsafeeder, Flowserve &amp; Fluid Controls</p>
+            <p class="editorial-block__text">
+              Metering pump rebuilds, calibration column drawdown checks, PRV bench setting, and 10,000 PSI needle, ball, check, and DBB/SBB manifold servicing.
             </p>
           </div>
         </div>
@@ -360,7 +418,7 @@
             <div>
               <h2 class="cta-banner__title">Discuss Your Supply or Maintenance Requirements</h2>
               <p class="cta-banner__text">
-                Email <a href="mailto:sales@jmcpvalves.example" style="color:#ffffff; text-decoration:underline;">sales@jmcpvalves.example</a>, call <a href="tel:+10000000000" style="color:#ffffff; text-decoration:underline;">+1 (000) 000-0000</a>, or use the Request Service button to submit equipment specifications.
+                Email <a href="mailto:sales@jmcpvalves.com" style="color:#ffffff; text-decoration:underline;">sales@jmcpvalves.com</a> or use the Request Service button to submit equipment specifications.
               </p>
             </div>
           </div>
@@ -410,7 +468,7 @@
         <div>
           <h3 class="footer-heading">Contact &amp; Workshop Details</h3>
           <ul class="footer-list">
-            <li>Email: <a href="mailto:sales@jmcpvalves.example">sales@jmcpvalves.example</a></li>
+            <li>Email: <a href="mailto:sales@jmcpvalves.com">sales@jmcpvalves.com</a></li>
             <li>Workshop &amp; Test Bay: Add your workshop or office address</li>
             <li>Service Hours: Mon – Sat, 08:00 – 18:00 (Field Shutdown Support)</li>
           </ul>
@@ -419,7 +477,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/manifold-3d.js?v=20261204"></script>
-  <script src="assets/js/app.js?v=20261204"></script>
+  <script src="assets/js/manifold-3d.js?v=20261206"></script>
+  <script src="assets/js/app.js?v=20261206"></script>
 </body>
 </html>

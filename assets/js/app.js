@@ -43,7 +43,7 @@
     const isStandalone = loaderEl.classList.contains("jmcp-loader--standalone");
 
     if (isStandalone) {
-      const cycleMs = 3000;
+      const cycleMs = 1500;
       const startCycle = performance.now();
       function tickStandalone(now) {
         if (!loaderEl.isConnected) return;
@@ -62,7 +62,14 @@
         requestAnimationFrame(tickStandalone);
       }
     } else {
-      const durationMs = 1200;
+      let alreadyVisited = false;
+      try {
+        alreadyVisited = window.sessionStorage?.getItem("jmcp_loaded") === "1";
+        window.sessionStorage?.setItem("jmcp_loaded", "1");
+      } catch {
+        alreadyVisited = false;
+      }
+      const durationMs = alreadyVisited ? 200 : 340;
       const startTime = performance.now();
       let closed = false;
 
@@ -71,6 +78,9 @@
         closed = true;
         loaderEl.classList.add("is-hidden");
         loaderEl.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => {
+          if (closed) loaderEl.style.display = "none";
+        }, 170);
         if (manifoldCtrl) {
           manifoldCtrl.stop();
         }
@@ -88,14 +98,16 @@
           if (loaderBar) loaderBar.style.width = `${pct.toFixed(1)}%`;
           if (loaderTimer) loaderTimer.textContent = `${Math.round(pct)}%`;
 
-          if (elapsed >= durationMs && document.readyState === "complete") {
+          if (elapsed >= durationMs && document.readyState !== "loading") {
+            if (loaderBar) loaderBar.style.width = "100%";
+            if (loaderTimer) loaderTimer.textContent = "100%";
             hideLoader();
           } else {
             requestAnimationFrame(tickOverlay);
           }
         }
         requestAnimationFrame(tickOverlay);
-        window.setTimeout(hideLoader, 2400);
+        window.setTimeout(hideLoader, 700);
       }
     }
   }
@@ -455,7 +467,7 @@
     renderDivision(0);
   }
 
-  // 6b. About Us Connected Partner Collaboration Graph
+  // 6b. About Us Multi-Company Directed & Undirected Network Graph
   const partnerGraphRoot = document.getElementById("partnerGraph");
   if (partnerGraphRoot) {
     const canvasEl = document.getElementById("partnerGraphCanvas");
@@ -468,96 +480,188 @@
     const detailDescEl = document.getElementById("partnerDetailDesc");
     const detailScopeEl = document.getElementById("partnerDetailScope");
 
+    const ALL_COMPANY_NODES = [
+      "co-proserv",
+      "co-petronash",
+      "co-slb",
+      "co-technip",
+      "co-score",
+      "co-flowserve",
+      "co-swagelok",
+      "co-milton",
+    ];
+    const ALL_SYS_NODES = ["sys-whcp", "sys-tree", "sys-skid"];
+
     const PARTNER_META = {
       all: {
-        chain: "Virgo + Needle Global → JMCP Workshop & Hydro Test Bay → WHCP, Christmas Trees & Chemical Skids",
-        title: "Connected Collaboration Network Overview",
-        desc: "JMCP Valves bridges partner valve supply with workshop assembly, actuator calibration, and 15,000 PSI hydrostatic pressure testing across surface wellhead control panels, API 6A Christmas trees, and chemical injection skids.",
+        chain: "8 Industry OEM / MRO Companies ↔ JMCP Workshop & Test Bay → 01 WHCP, 02 Christmas Trees & 03 Chemical Skids",
+        title: "Connected Multi-Company Collaboration Network",
+        desc: "JMCP Valves maintains, calibrates, and integrates valves, actuators, pumps, and stainless tubing across multi-vendor oilfield systems—connecting OEM hardware and peer maintenance partners cleanly into site-ready WHCP, Christmas tree, and chemical skid installations.",
         scope: [
-          "Actuated Flow Control",
-          "High-Pressure Needle & DBB Isolation",
-          "316L Stainless Tubing Hookups",
-          "Witnessed Hydrostatic Testing",
+          "Directed: OEM Supply → Hydro Testing",
+          "Undirected: Peer MRO & Field Sync",
+          "API 6A Gate, SSV & Choke Overhaul",
+          "API 675 Pump & DBB Calibration",
         ],
-        nodes: ["partner-virgo", "partner-needle", "hub-jmcp", "sys-whcp", "sys-tree", "sys-skid"],
+        nodes: [...ALL_COMPANY_NODES, "hub-jmcp", ...ALL_SYS_NODES],
       },
-      "partner-virgo": {
-        chain: "Virgo → JMCP Integration & Test Bay → Wellhead Control Panels & API 6A Christmas Trees",
-        title: "Virgo × JMCP Valves — Actuated Flow & Wellhead Isolation",
-        desc: "Worked alongside Virgo to supply, integrate, and pressure-test actuated ball and gate valve assemblies for API 6A Christmas trees and surface Wellhead Control Panel emergency shutdown hookups.",
+      directed: {
+        chain: "Directed Flow (→): Hardware & Valves → JMCP Integration & 15,000 PSI Test Bay → Field Commissioning",
+        title: "Directed Supply, Integration & Test Workflows (→)",
+        desc: "Traces directional engineering work: sourcing, integrating, and bench-certifying OEM control panels, API 6A gate/choke valves, actuators, 10,000 PSI instrumentation tubing, and API 675 pumps through JMCP into active field assets.",
         scope: [
-          "Actuated Ball & Gate Supply",
-          "Christmas Tree Master & Wing Isolation",
-          "SSV / USV Shutdown Actuator Timing",
-          "15,000 PSI Body & Seat Hydro Tests",
+          "OEM Valve & Pump Supply → JMCP",
+          "Workshop Assembly & Seat Lapping →",
+          "15,000 PSI Witnessed Hold Testing →",
+          "Commissioned WHCP, Tree & Skid Systems",
         ],
-        nodes: ["partner-virgo", "hub-jmcp", "sys-whcp", "sys-tree"],
+        nodes: [...ALL_COMPANY_NODES, "hub-jmcp", ...ALL_SYS_NODES],
       },
-      "partner-needle": {
-        chain: "Needle Global → JMCP Tubing & Calibration Bay → Wellhead Control Panels & Chemical Injection Skids",
-        title: "Needle Global × JMCP Valves — High-Pressure Instrumentation & Dosing Loops",
-        desc: "Coordinated with Needle Global on high-pressure needle valves, double-block-and-bleed (DBB) isolation hardware, and 316/316L stainless tubing loops mounted inside WHCP cabinets and chemical injection skids.",
+      undirected: {
+        chain: "Undirected Peer Ties (—): Cross-Vendor MRO ↔ Joint Turnaround Crew ↔ Panel-Tree-Skid Interlocks",
+        title: "Undirected Peer Maintenance & Field Interlock Links (—)",
+        desc: "Shows bidirectional peer collaboration: joint valve recertification alongside MRO specialists, cross-brand pilot/relay interoperability, shared SSV hydraulic ESD loops between WHCP & Christmas trees, and wellhead chemical tie-ins.",
         scope: [
-          "High-Pressure Needle & DBB Valves",
-          "316L Instrumentation Tubing Loops",
-          "WHCP Pilot & Gauge Isolation",
-          "Chemical Skid 10,000 PSI Check & Calibration",
+          "Proserv — Petronash Control Sync",
+          "SLB (Cameron) — TechnipFMC API 6A Scope",
+          "Score Group — Flowserve & Emerson MRO",
+          "WHCP — Tree SSV Trip & Tree — Skid Tie-In",
         ],
-        nodes: ["partner-needle", "hub-jmcp", "sys-whcp", "sys-skid"],
+        nodes: [...ALL_COMPANY_NODES, "hub-jmcp", ...ALL_SYS_NODES],
       },
       "hub-jmcp": {
-        chain: "Virgo & Needle Global Supply → JMCP Workshop Overhaul & 15,000 PSI Test Bay → Field Handover",
-        title: "JMCP Valves — Engineering Integration, Overhaul & Test Hub",
-        desc: "Central workshop and field crew connecting OEM valve hardware from Virgo and Needle Global with seat lapping, stem repacking, nitrogen accumulator charging, and documented hydrostatic commissioning.",
+        chain: "8 Companies ↔ JMCP Workshop, Seat Lapping & 15,000 PSI Test Hub → WHCP, Trees & Chemical Skids",
+        title: "JMCP Valves — Multi-Vendor Integration & Hydrostatic Test Hub",
+        desc: "Central workshop and mobile site crew uniting multi-OEM flow control hardware with complete disassembly, seat lapping, stem repacking, nitrogen accumulator pre-charging, and documented hydrostatic commissioning up to 15,000 PSI.",
         scope: [
-          "Workshop Disassembly & Seat Lapping",
-          "ESD/PSD Logic & Pilot Calibration",
-          "Accumulator Nitrogen Pre-Charging",
-          "On-Site Field Preventive Maintenance",
+          "Multi-Brand Valve Disassembly & Lapping",
+          "ESD/PSD Logic & Hi-Lo Pilot Testing",
+          "Witnessed Body & Seat Hydro Testing",
+          "Preventive Maintenance Shutdown Crews",
         ],
-        nodes: ["partner-virgo", "partner-needle", "hub-jmcp", "sys-whcp", "sys-tree", "sys-skid"],
+        nodes: [...ALL_COMPANY_NODES, "hub-jmcp", ...ALL_SYS_NODES],
       },
       "sys-whcp": {
-        chain: "Virgo (Actuation) + Needle Global (316 SST Tubing) → JMCP WHCP Bay → Wellhead Control Panels",
-        title: "Wellhead Control Panels (WHCP) — Partner & JMCP Scope",
-        desc: "Combines actuated shutdown integration alongside Virgo and stainless instrumentation valves and tubing runs alongside Needle Global into tested single-well and multi-well ESD/PSD control cabinets.",
+        chain: "Proserv + Petronash + SLB + Flowserve/Emerson + Swagelok/Parker ↔ JMCP → 01 WHCP Systems",
+        title: "01 WHCP Systems — Multi-Company Panel & Shutdown Network",
+        desc: "Covers hydraulic, pneumatic, and solar Wellhead Control Panels (WHCP) up to 15,000 PSI alongside ESD/PSD trip testing with Proserv and Petronash architectures, Emerson pilots/relays, and Swagelok/Parker 316L instrumentation tubing loops.",
         scope: [
           "Up to 15,000 PSI Hydraulic Circuits",
-          "Hi-Lo Pilot & 3-Way Relay Testing",
-          "Fusible Loop & ESD Trip Verification",
+          "Hi-Lo Pilots & 3-Way Relay Diagnostics",
+          "Fusible Loop & SSV Trip Interlock Sync",
+          "316L Stainless Tubing Re-Ferruling",
         ],
-        nodes: ["partner-virgo", "partner-needle", "hub-jmcp", "sys-whcp"],
+        nodes: ["co-proserv", "co-petronash", "co-slb", "co-flowserve", "co-swagelok", "hub-jmcp", "sys-whcp", "sys-tree"],
       },
       "sys-tree": {
-        chain: "Virgo (Isolation Hardware) → JMCP API 6A Overhaul Bay → Christmas Tree Assemblies",
-        title: "API 6A Christmas Trees — Actuated Isolation & Overhaul",
-        desc: "Links Virgo flow-control hardware with JMCP master, wing, and swab gate valve overhaul, cavity greasing, actuator seal replacement, and witnessed body/seat pressure hold certification.",
+        chain: "SLB (Cameron) + TechnipFMC + Score Group + Flowserve/Emerson ↔ JMCP → 02 Christmas Trees",
+        title: "02 Christmas Trees — API 6A Wellhead & Valve Overhaul Network",
+        desc: "Full lifecycle servicing on 2,000–15,000 PSI API 6A surface Christmas trees spanning master, wing, swab, and choke gate valves plus SSV/USV actuator timing across SLB (Cameron), TechnipFMC, NOV, Parveen, and Score Group workflows.",
         scope: [
-          "2,000 – 15,000 PSI API 6A Trees",
           "Master, Wing & Swab Gate Overhaul",
-          "Actuator Stroke & Seal Servicing",
+          "Cavity Flushing & High-Pressure Greasing",
+          "SSV/USV Actuator Seal Kits & Timing",
+          "WHCP — Christmas Tree ESD Verification",
         ],
-        nodes: ["partner-virgo", "hub-jmcp", "sys-tree"],
+        nodes: ["co-slb", "co-technip", "co-score", "co-flowserve", "hub-jmcp", "sys-tree", "sys-whcp", "sys-skid"],
       },
       "sys-skid": {
-        chain: "Needle Global (Needle & DBB Hardware) → JMCP Dosing Calibration Bay → Chemical Injection Skids",
-        title: "Chemical Injection Skids — Instrumentation & Metering Packages",
-        desc: "Pairs Needle Global needle, check, and DBB valves with JMCP metering pump diaphragm/plunger rebuilds, graduated cylinder drawdown calibration, and 316L injection line pressure testing.",
+        chain: "Petronash + Milton Roy & LEWA + Swagelok/Parker + Flowserve/Emerson ↔ JMCP → 03 Chemical Skids",
+        title: "03 Chemical Skids — Metering Pump & High-Pressure Dosing Network",
+        desc: "Covers methanol, corrosion, and scale injection skids up to 10,000 PSI—uniting Milton Roy, LEWA, and Pulsafeeder API 675 pump rebuilds with Swagelok/Parker DBB, needle, check, and pressure-relief valve testing.",
         scope: [
-          "Up to 10,000 PSI 316L Piping",
-          "Graduated Pot Flow Calibration",
-          "Relief, Check & Needle Servicing",
+          "API 675 Plunger & Diaphragm Rebuilds",
+          "Graduated Column Drawdown Calibration",
+          "10,000 PSI Needle, Check & DBB Servicing",
+          "Tree — Skid Injection Line Interlocks",
         ],
-        nodes: ["partner-needle", "hub-jmcp", "sys-skid"],
+        nodes: ["co-petronash", "co-milton", "co-swagelok", "co-flowserve", "hub-jmcp", "sys-skid", "sys-tree"],
+      },
+      "co-proserv": {
+        chain: "Proserv — Petronash ↔ JMCP Control & Pilot Bay → 01 WHCP Systems",
+        title: "Proserv × JMCP — Single/Multi-Well WHCP & Brownfield Overhaul",
+        desc: "Supports pneumatic and hydraulic Proserv control panel servicing, brownfield logic upgrades, accumulator nitrogen charging, and ESD shutdown loop certification.",
+        scope: ["WHCP Panel Flushing", "Accumulator N2 Pre-Charge", "ESD / PSD Loop Verification"],
+        nodes: ["co-proserv", "co-petronash", "hub-jmcp", "sys-whcp"],
+      },
+      "co-petronash": {
+        chain: "Petronash — Proserv ↔ JMCP Panel & Skid Test Bay → 01 WHCP & 03 Chemical Skids",
+        title: "Petronash × JMCP — Engineered WHCP Cabinets & Dosing Skids",
+        desc: "Combines modular Petronash WHCP and chemical dosing packages with JMCP pressure testing, instrument isolation manifold upgrades, and field turnaround maintenance.",
+        scope: ["Solar & Hydraulic WHCP", "Multi-Point Dosing Skids", "Joint Panel & Skid MRO"],
+        nodes: ["co-petronash", "co-proserv", "hub-jmcp", "sys-whcp", "sys-skid"],
+      },
+      "co-slb": {
+        chain: "SLB (Cameron) — TechnipFMC → JMCP API 6A Test Bay → 01 WHCP & 02 Christmas Trees",
+        title: "SLB (Cameron) × JMCP — Surface Safety & API 6A Valve Integrity",
+        desc: "Servicing and hydrostatic recertification on API 6A surface wellhead gate valves, SSV/SCSSV actuators, and surface hydraulic shutdown interfaces connected to WHCP systems.",
+        scope: ["API 6A Gate Servicing", "SSV / SCSSV Actuator Seals", "15,000 PSI Body & Seat Hold"],
+        nodes: ["co-slb", "co-technip", "hub-jmcp", "sys-tree", "sys-whcp"],
+      },
+      "co-technip": {
+        chain: "TechnipFMC — SLB (Cameron) → JMCP Overhaul Bay → 02 Christmas Trees",
+        title: "TechnipFMC × JMCP — Wellhead Unihead Trees, Gates & Chokes",
+        desc: "Workshop stripping, seat lapping, choke trim servicing, and cavity greasing for API 6A surface wellhead and Christmas tree equipment up to 15,000 PSI.",
+        scope: ["Choke Trim & Seat Lapping", "Stem Repacking & Greasing", "Witnessed PSL Hydro Testing"],
+        nodes: ["co-technip", "co-slb", "hub-jmcp", "sys-tree"],
+      },
+      "co-score": {
+        chain: "Score Group — Flowserve/Emerson ↔ JMCP MRO Hub → 02 Christmas Trees & 01 WHCP",
+        title: "Score Group × JMCP — Peer Valve MRO, Diagnostics & Recertification",
+        desc: "Undirected field & workshop maintenance coordination spanning multi-brand wellhead valve management, actuator diagnostics, seat machining, and recertification records.",
+        scope: ["Joint Valve Recertification", "Multi-OEM Gate & Ball Repair", "15,000 PSI Integrity Testing"],
+        nodes: ["co-score", "co-flowserve", "hub-jmcp", "sys-tree", "sys-whcp"],
+      },
+      "co-flowserve": {
+        chain: "Flowserve & Emerson — Score Group → JMCP Calibration Bay → 01 WHCP, 02 Trees & 03 Skids",
+        title: "Flowserve & Emerson × JMCP — Control, Pilot & Actuation Lifecycle MRO",
+        desc: "Calibration and overhaul across control valves, Anderson Greenwood instrument manifolds, safety pilots, pneumatic actuators, and pressure relief valves across all three divisions.",
+        scope: ["Control & Relief Valve Repair", "Pilot & Relay Calibration", "Pneumatic Actuator Servicing"],
+        nodes: ["co-flowserve", "co-score", "hub-jmcp", "sys-whcp", "sys-tree", "sys-skid"],
+      },
+      "co-swagelok": {
+        chain: "Swagelok & Parker — Milton Roy & LEWA → JMCP Tubing & Valve Bay → 01 WHCP & 03 Skids",
+        title: "Swagelok & Parker × JMCP — 10,000 PSI Needle, Ball, DBB & Tubing",
+        desc: "High-pressure barstock needle valves, DBB/SBB manifolds, check valves, and twin-ferrule 316/316L stainless tubing assemblies integrated across control panels and dosing skids.",
+        scope: ["Needle, Ball & DBB/SBB Valves", "316L Twin-Ferrule Tubing", "Pneumatic Nitrogen Leak Tests"],
+        nodes: ["co-swagelok", "co-milton", "hub-jmcp", "sys-whcp", "sys-skid"],
+      },
+      "co-milton": {
+        chain: "Milton Roy & LEWA — Swagelok & Parker → JMCP Skid Bay → 03 Chemical Skids",
+        title: "Milton Roy & LEWA × JMCP — API 675 Metering Pumps & Check Valves",
+        desc: "Plunger/diaphragm rebuilds, dampener pre-charging, PRV testing, and graduated column drawdown verification for high-pressure API 675 injection skids.",
+        scope: ["API 675 Diaphragm & Plunger Kits", "Calibration Pot Drawdown", "Suction/Discharge Check Repair"],
+        nodes: ["co-milton", "co-swagelok", "hub-jmcp", "sys-skid"],
       },
     };
 
+    // Mix of Directed (supply/integration ->) and Undirected (peer MRO & system interlocks --) edges
     const PARTNER_EDGES = [
-      { id: "virgo-jmcp", from: "partner-virgo", to: "hub-jmcp", label: "Actuated Valves", fromY: 0.5, toY: 0.34, match: ["all", "partner-virgo", "hub-jmcp", "sys-whcp", "sys-tree"] },
-      { id: "needle-jmcp", from: "partner-needle", to: "hub-jmcp", label: "Needle & DBB", fromY: 0.5, toY: 0.66, match: ["all", "partner-needle", "hub-jmcp", "sys-whcp", "sys-skid"] },
-      { id: "jmcp-whcp", from: "hub-jmcp", to: "sys-whcp", label: "ESD & Tubing", fromY: 0.28, toY: 0.5, match: ["all", "partner-virgo", "partner-needle", "hub-jmcp", "sys-whcp"] },
-      { id: "jmcp-tree", from: "hub-jmcp", to: "sys-tree", label: "API 6A Overhaul", fromY: 0.5, toY: 0.5, match: ["all", "partner-virgo", "hub-jmcp", "sys-tree"] },
-      { id: "jmcp-skid", from: "hub-jmcp", to: "sys-skid", label: "Dosing Loops", fromY: 0.72, toY: 0.5, match: ["all", "partner-needle", "hub-jmcp", "sys-skid"] },
+      // Tier 1 horizontal Undirected peer company links
+      { id: "peer-whcp", from: "co-proserv", to: "co-petronash", directed: false, kind: "horiz", label: "Spec Sync", match: ["all", "undirected", "co-proserv", "co-petronash", "sys-whcp"] },
+      { id: "peer-tree", from: "co-slb", to: "co-technip", directed: false, kind: "horiz", label: "API 6A", match: ["all", "undirected", "co-slb", "co-technip", "sys-tree"] },
+      { id: "peer-mro", from: "co-score", to: "co-flowserve", directed: false, kind: "horiz", label: "Joint MRO", match: ["all", "undirected", "co-score", "co-flowserve", "sys-tree"] },
+      { id: "peer-skid", from: "co-swagelok", to: "co-milton", directed: false, kind: "horiz", label: "Dosing", match: ["all", "undirected", "co-swagelok", "co-milton", "sys-skid"] },
+
+      // Tier 1 -> Tier 2 (JMCP Hub): row-0 routed safely via outer/column alleys; row-1 routed straight down
+      { id: "proserv-jmcp", from: "co-proserv", to: "hub-jmcp", directed: true, kind: "outerL", toX: 0.14, toY: 0.5, label: "WHCP Logic", match: ["all", "directed", "co-proserv", "hub-jmcp", "sys-whcp"] },
+      { id: "petronash-jmcp", from: "co-petronash", to: "hub-jmcp", directed: false, kind: "alleyL", toX: 0.28, label: "Co-Engineered", match: ["all", "undirected", "co-petronash", "hub-jmcp", "sys-whcp", "sys-skid"] },
+      { id: "slb-jmcp", from: "co-slb", to: "hub-jmcp", directed: true, kind: "alleyR", toX: 0.72, label: "SSV & Trees", match: ["all", "directed", "co-slb", "hub-jmcp", "sys-whcp", "sys-tree"] },
+      { id: "technip-jmcp", from: "co-technip", to: "hub-jmcp", directed: true, kind: "outerR", toX: 0.86, toY: 0.5, label: "API 6A Chokes", match: ["all", "directed", "co-technip", "hub-jmcp", "sys-tree"] },
+
+      { id: "score-jmcp", from: "co-score", to: "hub-jmcp", directed: false, kind: "vdrop", toX: 0.2, label: "Valve MRO Sync", match: ["all", "undirected", "co-score", "hub-jmcp", "sys-tree"] },
+      { id: "flowserve-jmcp", from: "co-flowserve", to: "hub-jmcp", directed: true, kind: "vdrop", toX: 0.4, label: "Pilots & Control", match: ["all", "directed", "co-flowserve", "hub-jmcp", "sys-whcp", "sys-tree", "sys-skid"] },
+      { id: "swagelok-jmcp", from: "co-swagelok", to: "hub-jmcp", directed: true, kind: "vdrop", toX: 0.6, label: "Needle & DBB", match: ["all", "directed", "co-swagelok", "hub-jmcp", "sys-whcp", "sys-skid"] },
+      { id: "milton-jmcp", from: "co-milton", to: "hub-jmcp", directed: true, kind: "vdrop", toX: 0.8, label: "API 675 Pumps", match: ["all", "directed", "co-milton", "hub-jmcp", "sys-skid"] },
+
+      // Tier 2 -> Tier 3 (Directed Commissioning Flows)
+      { id: "jmcp-whcp", from: "hub-jmcp", to: "sys-whcp", directed: true, kind: "vdrop", fromX: 0.24, toX: 0.5, label: "ESD & Tubing Test", match: ["all", "directed", "hub-jmcp", "sys-whcp", "co-proserv", "co-petronash", "co-slb", "co-flowserve", "co-swagelok"] },
+      { id: "jmcp-tree", from: "hub-jmcp", to: "sys-tree", directed: true, kind: "vdrop", fromX: 0.5, toX: 0.5, label: "15K Hydro & Lapping", match: ["all", "directed", "hub-jmcp", "sys-tree", "co-slb", "co-technip", "co-score", "co-flowserve"] },
+      { id: "jmcp-skid", from: "hub-jmcp", to: "sys-skid", directed: true, kind: "vdrop", fromX: 0.76, toX: 0.5, label: "Drawdown & PRV Test", match: ["all", "directed", "hub-jmcp", "sys-skid", "co-petronash", "co-milton", "co-swagelok", "co-flowserve"] },
+
+      // Tier 3 horizontal Undirected System Interlocks
+      { id: "sync-whcp-tree", from: "sys-whcp", to: "sys-tree", directed: false, kind: "horiz", label: "SSV Sync", match: ["all", "undirected", "sys-whcp", "sys-tree"] },
+      { id: "sync-tree-skid", from: "sys-tree", to: "sys-skid", directed: false, kind: "horiz", label: "Tie-In", match: ["all", "undirected", "sys-tree", "sys-skid"] },
     ];
 
     let activeFocus = "all";
@@ -565,6 +669,28 @@
     nodeBtns.forEach((btn) => {
       if (btn.dataset.node) nodeById[btn.dataset.node] = btn;
     });
+
+    function addArrowHead(tipX, tipY, angleRad, isHighlighted, isDirected) {
+      if (!isDirected) {
+        const dotEnd = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dotEnd.setAttribute("cx", tipX.toFixed(1));
+        dotEnd.setAttribute("cy", tipY.toFixed(1));
+        dotEnd.setAttribute("r", "4");
+        dotEnd.setAttribute("class", `partner-graph__port partner-graph__port--undirected ${isHighlighted ? "is-active" : "is-dimmed"}`);
+        svgEl.appendChild(dotEnd);
+        return;
+      }
+      const len = 8.5;
+      const spread = 0.48;
+      const p1x = tipX - len * Math.cos(angleRad - spread);
+      const p1y = tipY - len * Math.sin(angleRad - spread);
+      const p2x = tipX - len * Math.cos(angleRad + spread);
+      const p2y = tipY - len * Math.sin(angleRad + spread);
+      const arrow = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      arrow.setAttribute("points", `${tipX.toFixed(1)},${tipY.toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`);
+      arrow.setAttribute("class", `partner-graph__arrow ${isHighlighted ? "is-active" : "is-dimmed"}`);
+      svgEl.appendChild(arrow);
+    }
 
     function drawPartnerEdges() {
       if (!canvasEl || !svgEl || !labelsEl) return;
@@ -575,48 +701,98 @@
       svgEl.innerHTML = "";
       labelsEl.innerHTML = "";
 
-      if (!canvasRect.width || !canvasRect.height) return;
+      if (!canvasRect.width || !canvasRect.height || w < 720) return;
 
-      PARTNER_EDGES.forEach((edge) => {
+      const cLeft = canvasRect.left;
+      const cTop = canvasRect.top;
+      const r00 = nodeById["co-proserv"]?.getBoundingClientRect();
+      const r01 = nodeById["co-petronash"]?.getBoundingClientRect();
+      const r02 = nodeById["co-slb"]?.getBoundingClientRect();
+      const r03 = nodeById["co-technip"]?.getBoundingClientRect();
+      const laneL = r00 && r01 ? (r00.right + r01.left) * 0.5 - cLeft : w * 0.25;
+      const laneR = r02 && r03 ? (r02.right + r03.left) * 0.5 - cLeft : w * 0.75;
+
+      PARTNER_EDGES.forEach((edge, idx) => {
         const fromEl = nodeById[edge.from];
         const toEl = nodeById[edge.to];
         if (!fromEl || !toEl) return;
         const fRect = fromEl.getBoundingClientRect();
         const tRect = toEl.getBoundingClientRect();
-        if (tRect.left <= fRect.right + 16) return;
 
-        const x1 = fRect.right - canvasRect.left;
-        const y1 = fRect.top - canvasRect.top + fRect.height * edge.fromY;
-        const x2 = tRect.left - canvasRect.left;
-        const y2 = tRect.top - canvasRect.top + tRect.height * edge.toY;
-        const xMid = (x1 + x2) / 2;
-        const yMid = (y1 + y2) / 2;
+        let d = "";
+        let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+        let lblX = 0, lblY = 0, endAngle = Math.PI / 2;
+
+        if (edge.kind === "horiz") {
+          if (tRect.left <= fRect.right + 4) return;
+          x1 = fRect.right - cLeft;
+          y1 = fRect.top - cTop + fRect.height * 0.5;
+          x2 = tRect.left - cLeft;
+          y2 = tRect.top - cTop + tRect.height * 0.5;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          lblX = (x1 + x2) * 0.5;
+          lblY = (y1 + y2) * 0.5;
+          endAngle = 0;
+        } else if (edge.kind === "outerL" || edge.kind === "outerR") {
+          const isLeft = edge.kind === "outerL";
+          x1 = (isLeft ? fRect.left : fRect.right) - cLeft;
+          y1 = fRect.top - cTop + fRect.height * 0.5;
+          x2 = (isLeft ? tRect.left : tRect.right) - cLeft;
+          y2 = tRect.top - cTop + tRect.height * (edge.toY ?? 0.5);
+          const railX = isLeft ? Math.max(10, x1 - 16) : Math.min(w - 10, x1 + 16);
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${railX.toFixed(1)} ${y1.toFixed(1)} L ${railX.toFixed(1)} ${y2.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          lblX = isLeft ? Math.max(62, x2 - 52) : Math.min(w - 62, x2 + 52);
+          lblY = y2;
+          endAngle = isLeft ? 0 : Math.PI;
+        } else if (edge.kind === "alleyL" || edge.kind === "alleyR") {
+          const isL = edge.kind === "alleyL";
+          x1 = (isL ? fRect.left : fRect.right) - cLeft + (isL ? 10 : -10);
+          y1 = fRect.bottom - cTop;
+          const alleyX = isL ? laneL : laneR;
+          x2 = tRect.left - cLeft + tRect.width * (edge.toX ?? 0.5);
+          y2 = tRect.top - cTop;
+          const midY = y2 - 26;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${alleyX.toFixed(1)} ${(y1 + 18).toFixed(1)}, ${alleyX.toFixed(1)} ${(midY - 12).toFixed(1)}, ${alleyX.toFixed(1)} ${midY.toFixed(1)} S ${x2.toFixed(1)} ${(y2 - 8).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          lblX = (alleyX + x2) * 0.5;
+          lblY = y2 - 22;
+          endAngle = Math.PI / 2;
+        } else {
+          x1 = fRect.left - cLeft + fRect.width * (edge.fromX ?? 0.5);
+          y1 = fRect.bottom - cTop;
+          x2 = tRect.left - cLeft + tRect.width * (edge.toX ?? 0.5);
+          y2 = tRect.top - cTop;
+          const yMid = (y1 + y2) * 0.5;
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${yMid.toFixed(1)}, ${x2.toFixed(1)} ${yMid.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          const tPos = idx % 2 === 0 ? 0.28 : 0.42;
+          lblX = x1 + (x2 - x1) * tPos;
+          lblY = y1 + (y2 - y1) * tPos;
+          endAngle = Math.PI / 2;
+        }
 
         const isHighlighted = edge.match.includes(activeFocus);
+        const typeCls = edge.directed ? "partner-graph__edge--directed" : "partner-graph__edge--undirected";
         const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${xMid.toFixed(1)} ${y1.toFixed(1)}, ${xMid.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
-        path.setAttribute("class", `partner-graph__edge ${isHighlighted ? "is-active" : "is-dimmed"}`);
+        path.setAttribute("d", d);
+        path.setAttribute("class", `partner-graph__edge ${typeCls} ${isHighlighted ? "is-active" : "is-dimmed"}`);
         svgEl.appendChild(path);
 
         const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         dot.setAttribute("cx", x1.toFixed(1));
         dot.setAttribute("cy", y1.toFixed(1));
-        dot.setAttribute("r", "4");
-        dot.setAttribute("class", `partner-graph__port ${isHighlighted ? "is-active" : "is-dimmed"}`);
+        dot.setAttribute("r", "3.8");
+        dot.setAttribute("class", `partner-graph__port ${edge.directed ? "" : "partner-graph__port--undirected"} ${isHighlighted ? "is-active" : "is-dimmed"}`);
         svgEl.appendChild(dot);
 
-        const arrow = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
-        const ax = x2 - 2;
-        arrow.setAttribute("points", `${ax.toFixed(1)},${y2.toFixed(1)} ${(ax - 8).toFixed(1)},${(y2 - 4.5).toFixed(1)} ${(ax - 8).toFixed(1)},${(y2 + 4.5).toFixed(1)}`);
-        arrow.setAttribute("class", `partner-graph__arrow ${isHighlighted ? "is-active" : "is-dimmed"}`);
-        svgEl.appendChild(arrow);
+        addArrowHead(x2, y2, endAngle, isHighlighted, edge.directed);
 
-        const pill = document.createElement("span");
-        pill.className = `partner-graph__edge-label ${isHighlighted ? "is-active" : "is-dimmed"}`;
-        pill.style.left = `${xMid.toFixed(1)}px`;
-        pill.style.top = `${yMid.toFixed(1)}px`;
-        pill.textContent = edge.label;
-        labelsEl.appendChild(pill);
+        if (isHighlighted && (activeFocus !== "all" || edge.kind === "vdrop" || edge.kind === "horiz")) {
+          const pill = document.createElement("span");
+          pill.className = `partner-graph__edge-label ${edge.directed ? "" : "partner-graph__edge-label--undirected"} is-active`;
+          pill.style.left = `${lblX.toFixed(1)}px`;
+          pill.style.top = `${lblY.toFixed(1)}px`;
+          pill.textContent = edge.label;
+          labelsEl.appendChild(pill);
+        }
       });
     }
 
@@ -963,7 +1139,7 @@
         if (receipt && receiptTitle && receiptBody) {
           receiptTitle.textContent = "Submission Error";
           receiptBody.textContent =
-            "Your request could not be sent right now. Please email sales@jmcpvalves.example or try again shortly.";
+            "Your request could not be sent right now. Please email sales@jmcpvalves.com or try again shortly.";
           receipt.hidden = false;
         }
       } finally {

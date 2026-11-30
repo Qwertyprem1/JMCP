@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="Flowserve logo">
+  <g transform="translate(4,8)">
+    <polygon points="18,2 34,18 18,34 2,18" fill="#E2231A"/>
+    <path d="M11 18 C14 12, 22 12, 25 18 C22 24, 14 24, 11 18 Z" fill="#FFFFFF"/>
+    <circle cx="18" cy="18" r="3" fill="#E2231A"/>
+  </g>
+  <text x="45" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" letter-spacing="0.6" fill="#1F2937">FLOWSERVE</text>
+</svg>

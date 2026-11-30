@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="Petronash logo">
+  <g transform="translate(4,6)">
+    <rect x="2" y="4" width="32" height="32" rx="4" fill="#1A1261"/>
+    <path d="M9 28 L18 10 L27 28 H21 L18 20 L15 28 Z" fill="#8ED1FC"/>
+  </g>
+  <text x="46" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="22" letter-spacing="0.6" fill="#1A1261">PETRONASH</text>
+</svg>

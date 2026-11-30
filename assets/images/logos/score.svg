@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="Score Group logo">
+  <g transform="translate(4,8)">
+    <rect x="2" y="2" width="32" height="32" rx="16" fill="#0D2B52"/>
+    <circle cx="18" cy="18" r="8" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+    <rect x="15" y="4" width="6" height="28" rx="1" fill="#D71920"/>
+  </g>
+  <text x="45" y="34" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="20" letter-spacing="0.5" fill="#0D2B52">SCORE <tspan font-weight="600" fill="#475569">GROUP</tspan></text>
+</svg>

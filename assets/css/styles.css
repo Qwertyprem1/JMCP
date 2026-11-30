@@ -878,7 +878,7 @@ textarea {
 }
 
 /* ==========================================================================
-   Auto-Moving Responsive Product-by-Product Carousels
+   Auto-Moving Responsive Maintenance Scope Carousels
    ========================================================================== */
 .hover-carousel {
   position: relative;
@@ -994,7 +994,7 @@ textarea {
   width: 30px;
 }
 
-/* Spec & Product Slide Card */
+/* Spec Slide Card */
 .spec-slide {
   display: grid;
   grid-template-columns: 1fr;
@@ -1176,27 +1176,7 @@ textarea {
   font-size: 0.98rem;
 }
 
-/* Placeholder Product Extension Slot */
-.product-slot {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--gray-200);
-  text-align: left;
-}
-
-.product-slot h3 {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  margin: 0 0 0.45rem;
-  color: var(--black);
-}
-
-.product-slot p {
-  margin: 0;
-  color: var(--text-muted);
-}
-
-/* Equipment & Maintenance Stacks (Services & Products pages) */
+/* Equipment & Maintenance Stacks (Services page) */
 .equipment-stack {
   display: grid;
   grid-template-columns: 1fr;
@@ -1310,12 +1290,6 @@ textarea {
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--text-muted);
-}
-
-.product-card__desc {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.96rem;
 }
 
 /* Request Service Page */
@@ -1731,14 +1705,8 @@ textarea.form-control {
 
 @media (min-width: 1020px) {
   .footer-grid {
-    grid-template-columns: 1.25fr 1fr 0.95fr 0.95fr;
+    grid-template-columns: 1.25fr 1fr 1fr;
   }
-}
-
-.footer-list--two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem 0.9rem;
 }
 
 .footer-logo {
@@ -1778,318 +1746,183 @@ textarea.form-control {
 }
 
 /* ==========================================================================
-   Valve Details, Product Sub-Navbar & 360° 3D Assembly Studio
+   Services Multi-Photo Switcher & Classified Field Maintenance Gallery
    ========================================================================== */
-.product-subnav {
-  background-color: var(--bg-white);
-  border-bottom: 2px solid var(--blue-600);
-}
-
-.product-subnav__list {
+.equipment-card__media--gallery {
+  aspect-ratio: auto;
+  height: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 1.45rem;
-  padding: 0.68rem 0;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-light);
 }
 
-.product-subnav__link {
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--text-dark);
-  padding: 0.35rem 0;
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.product-subnav__link:hover {
-  color: var(--blue-600);
-}
-
-.product-subnav__link.is-active {
-  color: var(--blue-600);
-  border-bottom-color: var(--blue-600);
-}
-
-.equipment-card__media img.is-studio-fit,
-.spec-slide__media img.is-studio-fit {
-  object-fit: cover;
-  object-position: center;
+.service-main-photo {
+  flex: 1 1 auto;
+  min-height: 240px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   background-color: var(--bg-white);
-  padding: 0;
 }
 
-.valve-overview-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.25rem 3rem;
-  align-items: start;
-  margin-bottom: 2.5rem;
-}
-
-@media (min-width: 880px) {
-  .valve-overview-split {
-    grid-template-columns: 0.95fr 1.15fr;
+@media (min-width: 860px) {
+  .service-main-photo {
+    aspect-ratio: auto;
+    height: 360px;
   }
 }
 
-.valve-photo-frame {
-  border: 1px solid var(--gray-200);
-  background-color: var(--bg-white);
-  aspect-ratio: 5 / 3;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.valve-photo-frame img {
+.service-main-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  padding: 0;
 }
 
-.valve-photo-frame img.is-widescreen-photo {
+.service-thumbs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  padding: 0.65rem;
+  background-color: var(--bg-light);
+  border-top: 1px solid var(--gray-200);
+}
+
+.service-thumbs-row--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.service-thumb {
+  border: 2px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  padding: 0;
+  background: var(--bg-white);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.service-thumb:hover,
+.service-thumb.is-active {
+  border-color: var(--blue-600);
+}
+
+.service-thumb img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center;
-  padding: 0;
 }
 
-.part-code-banner {
-  margin-top: 1.25rem;
-  padding: 1rem 1.25rem;
-  background-color: var(--bg-dark);
-  color: var(--bg-white);
-  border-left: 4px solid var(--blue-600);
+.gallery-filter-bar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
 }
 
-.part-code-banner__label {
+.gallery-filter-btn {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.95rem;
   font-size: 0.9rem;
-  color: #cbd5e1;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.part-code-banner__value {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.gallery-filter-btn:hover {
+  border-color: var(--blue-600);
+  color: var(--blue-600);
+}
+
+.gallery-filter-btn.is-active {
+  background-color: var(--blue-600);
+  border-color: var(--blue-600);
   color: var(--bg-white);
 }
 
-.config-grid {
+.maintenance-gallery-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--gray-200);
-  border-bottom: 1px solid var(--gray-200);
+  gap: 1.4rem;
 }
 
 @media (min-width: 640px) {
-  .config-grid {
+  .maintenance-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 980px) {
-  .config-grid {
-    grid-template-columns: repeat(4, 1fr);
+  .maintenance-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.assembly-studio {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: start;
-  margin-top: 1.5rem;
-}
-
-@media (min-width: 960px) {
-  .assembly-studio {
-    grid-template-columns: 1.25fr 0.9fr;
-  }
-}
-
-.assembly-viewport {
+.maintenance-card {
+  background-color: var(--bg-white);
   border: 1px solid var(--gray-200);
-  background-color: var(--bg-white);
-}
-
-.assembly-canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-  cursor: grab;
-  touch-action: none;
-}
-
-.assembly-canvas:active {
-  cursor: grabbing;
-}
-
-.assembly-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
-  padding: 0.9rem 1.25rem;
-  background-color: var(--bg-light);
-  border-top: 1px solid var(--gray-200);
-}
-
-.assembly-btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.assembly-zoom-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.assembly-zoom-btn {
-  min-width: 38px;
-  min-height: 36px;
-  padding: 0.35rem 0.65rem;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.assembly-zoom-readout {
-  min-width: 48px;
-  text-align: center;
-  font-family: var(--font-display);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--black);
-}
-
-.assembly-size-bar {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.15rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid var(--gray-200);
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-.assembly-size-bar strong {
-  color: var(--black);
-}
-
-.btn--sm {
-  padding: 0.55rem 1rem;
-  font-size: 0.9rem;
-}
-
-.btn--outline-dark {
-  background-color: var(--bg-white);
-  color: var(--text-dark);
-  border-color: var(--gray-300);
-}
-
-.btn--outline-dark:hover {
-  border-color: var(--blue-600);
-  color: var(--blue-600);
-}
-
-.parts-checklist {
+  border-top: 3px solid var(--blue-600);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--gray-200);
-  max-height: 465px;
-  overflow-y: auto;
-  padding-bottom: 1.5rem;
+  min-width: 0;
 }
 
-.part-step-btn {
-  text-align: left;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--gray-200);
-  border-left: 3px solid transparent;
-  padding: 0.72rem 0.95rem;
-  cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+.maintenance-card.is-hidden {
+  display: none;
 }
 
-.part-step-btn:hover,
-.part-step-btn.is-active {
+.maintenance-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
   background-color: var(--bg-light);
-  border-left-color: var(--blue-600);
+  border-bottom: 1px solid var(--gray-200);
 }
 
-.part-step-btn.is-changed {
-  background-color: #fff7ed;
-  border-left-color: #ea580c;
+.maintenance-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.part-step__badge {
-  display: inline-block;
-  margin-left: 0.45rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #c2410c;
+.maintenance-card__body {
+  padding: 1.15rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+  flex: 1 1 auto;
 }
 
-.assembly-change-note {
-  font-size: 0.88rem;
-  line-height: 1.48;
-  font-weight: 500;
-  color: #9a3412;
-  background-color: #fff7ed;
-  border: 1px solid #fed7aa;
-  border-left: 4px solid #ea580c;
-  padding: 0.7rem 0.9rem;
-}
-
-.assembly-change-note strong {
-  color: #7c2d12;
-  font-weight: 700;
-}
-
-.assembly-change-note__delta {
-  display: block;
-  margin-top: 0.25rem;
-  color: #1e293b;
-  font-size: 0.84rem;
-}
-
-.part-step__title {
-  display: block;
+.maintenance-card__tag {
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--black);
-  margin-bottom: 0.2rem;
-}
-
-.part-step__mat {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--blue-600);
-  margin-bottom: 0.2rem;
 }
 
-.part-step__role {
-  display: block;
-  font-size: 0.92rem;
+.maintenance-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--black);
+  line-height: 1.3;
+}
+
+.maintenance-card__desc {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.55;
   color: var(--text-muted);
 }
 

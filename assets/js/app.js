@@ -1,10 +1,11 @@
 /**
  * JMCP Valves — Frontend Interactions
- * - 3D 5-Manifold Valve Loader + live remaining time countdown
+ * - Custom Reloading Screen + live remaining time countdown
  * - Homepage animated hydraulic/piping flow schematic background
- * - Auto-advancing, hover-pausing Carousels (Equipment Specs & Products)
- * - Animated Supply & Maintenance Process pipeline
- * - About Us division switcher (inspired by valves.co.uk/about/)
+ * - Auto-advancing, hover-pausing Maintenance Scope Carousel
+ * - Interactive Classified Maintenance Gallery & Service Thumbnail Switcher
+ * - Animated Maintenance & Part Repair Process pipeline
+ * - About Us division switcher
  * - Request Service frontend Netlify Forms handling
  */
 (function () {
@@ -179,11 +180,10 @@
         heroBgVideo.style.display = "none";
         const sources = [
           "assets/images/hero-industrial.jpg",
-          "assets/images/whcp-panel.jpg",
-          "assets/images/christmas-tree.jpg",
-          "assets/images/chemical-skid.jpg",
-          "assets/images/valve-gate.jpg",
-          "assets/images/valve-control.jpg",
+          "assets/images/maintenance/whcp-cabinet-hydraulic.jpg",
+          "assets/images/maintenance/tree-wellhead-ssv.jpg",
+          "assets/images/maintenance/skid-yellow-dosing-units.jpg",
+          "assets/images/maintenance/whcp-multiwell-cabinet.jpg",
         ];
         const overlayEl = heroSection.querySelector(".hero__overlay");
         fallbackImgs = sources.map((src, idx) => {
@@ -215,7 +215,7 @@
     }
   }
 
-  // 4. Auto-Moving Hover-Pausing Product-by-Product Carousels
+  // 4. Auto-Moving Hover-Pausing Maintenance Scope Carousels
   function initHoverCarousel(rootId, intervalMs) {
     const root = document.getElementById(rootId);
     if (!root) return;
@@ -308,9 +308,8 @@
   }
 
   initHoverCarousel("specsCarousel", 3800);
-  initHoverCarousel("productsCarousel", 4200);
 
-  // 5. Animated Supply & Maintenance Process Pipeline
+  // 5. Animated Maintenance & Part Repair Process Pipeline
   const processRoot = document.getElementById("processPipeline");
   if (processRoot) {
     const stepBtns = Array.from(processRoot.querySelectorAll(".process-step-btn"));
@@ -321,26 +320,26 @@
 
     const stageData = [
       {
-        title: "01. Technical Requirement & Tag Review",
-        desc: "Review asset tag numbers, operating pressure classes, fluid compatibility, and reported valve or panel faults before preparing the parts bill and service plan.",
+        title: "01. Technical Requirement & Fault Review",
+        desc: "Review asset tag numbers, operating pressure classes, passing valve or pilot symptoms, and leak points before scheduling workshop teardown or field servicing.",
         linkText: "Go to Request Service →",
         linkHref: "request-service.html",
       },
       {
-        title: "02. Fabrication, Overhaul & Parts Supply",
-        desc: "Disassemble gate valves, actuators, and metering pumps, replace worn seats, packing, and tubing with 316 stainless and elastomer seals, or build new panel assemblies.",
+        title: "02. Teardown, Part Repair & Overhaul",
+        desc: "Disassemble panel regulators, gate valves, actuators, and metering pumps; lap seats, replace worn stem packing, seal kits, diaphragm heads, and 316L tubing.",
         linkText: "View Maintenance Services →",
         linkHref: "services.html",
       },
       {
         title: "03. Hydrostatic & Functional Testing",
-        desc: "Run body, seat, and hold-time pressure tests on valves, verify ESD/PSD pilot trip points on WHCP cabinets, charge accumulators, and calibrate chemical dosing flow rates.",
-        linkText: "Explore Equipment Specs →",
+        desc: "Run body, seat, and hold-time hydrostatic tests up to 15,000 PSI, verify ESD/PSD pilot trip points on WHCP cabinets, pre-charge accumulators, and calibrate chemical dosing flow rates.",
+        linkText: "Explore Maintenance Scope →",
         linkHref: "#specs-section",
       },
       {
         title: "04. Commissioning & Field Handover",
-        desc: "Install serviced assemblies on site, inspect connections under working line pressure for zero leaks, and deliver pressure test records and maintenance handover notes.",
+        desc: "Reinstall serviced assemblies on site, inspect connections under working line pressure for zero leaks, and deliver pressure test records and maintenance handover notes.",
         linkText: "About Us →",
         linkHref: "about.html",
       },
@@ -413,27 +412,27 @@
     const divisionData = [
       {
         num: "01",
-        title: "Wellhead Control Panels (WHCP)",
-        p1: "JMCP Valves builds and maintains single-well and multi-well 316 stainless steel control panels rated up to 15,000 PSI hydraulic and 150 PSI pneumatic operating pressure.",
-        p2: "Scope covers emergency and process shutdown (ESD/PSD) logic verification, Hi-Lo pressure sensor calibration, 3-way relay diagnostics, reservoir flushing, and nitrogen accumulator charging.",
-        img: "assets/images/whcp-panel.jpg",
-        alt: "Stainless steel Wellhead Control Panel inside testing bay",
+        title: "Wellhead Control Panel (WHCP) Servicing",
+        p1: "JMCP Valves repairs and maintains single-well and multi-well 316 stainless steel control panels rated up to 15,000 PSI hydraulic and 150 PSI pneumatic operating pressure.",
+        p2: "Component servicing covers Pressure Tech regulators, hydraulic hand pumps, LG-1 tank gauges, 10,000 PSI needle/ball isolation valves, ESD push-pull pilots, pressure transmitters, 3-way relays, and nitrogen accumulator charging.",
+        img: "assets/images/maintenance/whcp-cabinet-hydraulic.jpg?v=20261210",
+        alt: "Hydraulic Wellhead Control Panel cabinet internals inside maintenance bay",
       },
       {
         num: "02",
-        title: "Christmas Tree Assemblies & Valves",
+        title: "Christmas Tree Maintenance & Overhaul",
         p1: "Our technicians service API 6A surface wellhead equipment rated from 2,000 PSI to 15,000 PSI across master, wing, swab, and choke valve assemblies.",
-        p2: "Work includes full valve disassembly, seat lapping, stem repacking, SSV/USV actuator seal refurbishment, cavity flushing and greasing, and witnessed hydrostatic body and seat hold tests.",
-        img: "assets/images/christmas-tree.jpg",
-        alt: "API 6A Christmas Tree assembly with actuator and gate valves",
+        p2: "Component repair includes gate and seat lapping, ACME stem & bonnet repacking, vertical SSV/USV actuator seal rebuilding, 5,000 PSI safety valve (SSSV) ferrule & seal checks, cavity flushing, and witnessed hydrostatic hold tests.",
+        img: "assets/images/maintenance/tree-wellhead-ssv.jpg?v=20261210",
+        alt: "Onshore API 6A Christmas Tree assembly with vertical SSV actuator and gate valves",
       },
       {
         num: "03",
-        title: "Chemical Injection Skids",
-        p1: "Modular 316L stainless steel dosing packages designed for continuous injection of methanol, corrosion inhibitor, scale inhibitor, and demulsifiers.",
-        p2: "We handle pneumatic and electric metering pump diaphragm/plunger rebuilds, graduated column drawdown flow calibration, pulsation dampener charging, and PRV/check valve testing.",
-        img: "assets/images/chemical-skid.jpg",
-        alt: "Stainless steel Chemical Injection Skid with metering pumps and calibration column",
+        title: "Chemical Injection Skid Servicing",
+        p1: "Component-level overhaul and calibration for modular 316L stainless steel dosing skids handling methanol, corrosion inhibitor, scale inhibitor, and demulsifiers.",
+        p2: "We rebuild API 675 pneumatic and electric metering pump diaphragms and plungers, verify graduated pot drawdown flow, charge pulsation dampeners, clean strainers, and test check, needle, and PRV relief valves.",
+        img: "assets/images/maintenance/skid-yellow-dosing-units.jpg?v=20261210",
+        alt: "Modular yellow-frame Chemical Injection Skids with stainless dosing vessels and headers",
       },
     ];
 
@@ -467,14 +466,56 @@
     renderDivision(0);
   }
 
+  // 6b. Homepage Classified Maintenance Photo Gallery Filter
+  const galleryRoot = document.getElementById("maintenanceGallery");
+  if (galleryRoot) {
+    const gBtns = Array.from(galleryRoot.querySelectorAll(".gallery-filter-btn"));
+    const gCards = Array.from(galleryRoot.querySelectorAll(".maintenance-card"));
+
+    function applyGalleryFilter(cat) {
+      const target = cat || "all";
+      gBtns.forEach((btn) => {
+        const active = (btn.dataset.gallery || "all") === target;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      gCards.forEach((card) => {
+        const match = target === "all" || card.dataset.category === target;
+        card.classList.toggle("is-hidden", !match);
+        card.hidden = !match;
+      });
+    }
+
+    gBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyGalleryFilter(btn.dataset.gallery || "all"));
+    });
+    applyGalleryFilter("all");
+  }
+
+  // 6c. Services Page — Multi-Photo Thumbnail Switcher inside Equipment Cards
+  const thumbGroups = Array.from(document.querySelectorAll("[data-service-gallery]"));
+  thumbGroups.forEach((group) => {
+    const thumbs = Array.from(group.querySelectorAll(".service-thumb"));
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        const targetImg = document.getElementById(thumb.dataset.target || "");
+        const nextSrc = thumb.dataset.src;
+        const nextAlt = thumb.dataset.alt;
+        if (targetImg && nextSrc) {
+          targetImg.setAttribute("src", nextSrc);
+          if (nextAlt) targetImg.setAttribute("alt", nextAlt);
+        }
+        thumbs.forEach((t) => t.classList.toggle("is-active", t === thumb));
+      });
+    });
+  });
+
   // 7. Request Service Page — Query Param Pre-fill & Frontend Netlify Forms Submit
   const form = document.getElementById("inquiryForm");
   if (form) {
     const params = new URLSearchParams(window.location.search);
     const equipParam = params.get("equipment");
-    const partParam = params.get("part");
     const equipSelect = document.getElementById("equipmentType");
-    const notesField = document.getElementById("technicalNotes");
     if (equipParam && equipSelect) {
       for (const opt of equipSelect.options) {
         if (opt.value === equipParam) {
@@ -482,9 +523,6 @@
           break;
         }
       }
-    }
-    if (partParam && notesField && !notesField.value.trim()) {
-      notesField.value = `Configured Valve Part Code: ${partParam}\nQuantity / Additional Requirements: `;
     }
 
     if (typeof form.checkValidity === "function") {

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services — JMCP</title>
+  <title>Services &amp; Component Maintenance — JMCP Valves</title>
   <meta
     name="description"
-    content="Supply and maintenance services by JMCP Valves for Wellhead Control Panels, Christmas Trees, Chemical Injection Skids, and field diagnostics."
+    content="Component repair, overhaul, and preventive maintenance by JMCP Valves for Wellhead Control Panels (WHCP), API 6A Christmas Trees &amp; SSV Actuators, and Chemical Injection Skids."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,10 +15,10 @@
     rel="stylesheet"
   />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%230041CD'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='800' font-size='20' fill='%23FFFFFF'%3EJMCP%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211" />
 </head>
 <body>
-  <!-- Custom 3D Reloading Screen -->
+  <!-- Custom Reloading Screen -->
   <div class="jmcp-loader" id="jmcpLoader" role="status" aria-live="polite" aria-label="Loading">
     <div class="loader-box">
       <canvas id="manifold3dCanvas" class="manifold-3d-canvas" width="640" height="260"></canvas>
@@ -41,21 +41,6 @@
       <nav class="nav-desktop" aria-label="Main navigation">
         <a href="index.html" class="nav-link">Home</a>
         <div class="nav-item">
-          <a href="products.html" class="nav-link">Products <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
-          <div class="nav-dropdown nav-dropdown--wide" role="menu" aria-label="Products Menu">
-            <a href="products.html" class="nav-dropdown__link nav-dropdown__all">All Valve Products &#8594;</a>
-            <a href="valve-details.html?valve=needle" class="nav-dropdown__link">Needle Valves</a>
-            <a href="valve-details.html?valve=ball" class="nav-dropdown__link">Ball Valves</a>
-            <a href="valve-details.html?valve=check" class="nav-dropdown__link">Check Valves</a>
-            <a href="valve-details.html?valve=dbb" class="nav-dropdown__link">DBB Valves</a>
-            <a href="valve-details.html?valve=sbb" class="nav-dropdown__link">SBB Valves</a>
-            <a href="valve-details.html?valve=gate" class="nav-dropdown__link">Gate Valves</a>
-            <a href="valve-details.html?valve=globe" class="nav-dropdown__link">Globe Valves</a>
-            <a href="valve-details.html?valve=butterfly" class="nav-dropdown__link">Butterfly Valves</a>
-            <a href="valve-details.html?valve=control" class="nav-dropdown__link">Control Valves</a>
-          </div>
-        </div>
-        <div class="nav-item">
           <a href="services.html" class="nav-link is-active">Services <span class="nav-caret" aria-hidden="true">&#9662;</span></a>
           <div class="nav-dropdown" role="menu" aria-label="Services Menu">
             <a href="services.html" class="nav-dropdown__link nav-dropdown__all">All Services &amp; Maintenance &#8594;</a>
@@ -76,7 +61,6 @@
 
     <nav class="nav-mobile" id="mobileNav" aria-label="Mobile navigation">
       <a href="index.html" class="nav-link">Home</a>
-      <a href="products.html" class="nav-link">Products</a>
       <a href="services.html" class="nav-link is-active">Services</a>
       <a href="about.html" class="nav-link">About Us</a>
     </nav>
@@ -85,9 +69,9 @@
   <main>
     <section class="page-banner">
       <div class="container">
-        <h1 class="page-banner__title">Services &amp; Maintenance</h1>
+        <h1 class="page-banner__title">Services &amp; Component Maintenance</h1>
         <p class="section-lead">
-          Field servicing, workshop overhaul, and pressure testing for wellhead control panels, Christmas tree assemblies, and chemical injection skids.
+          We repair and maintain the internal valves, regulators, actuators, metering pumps, and pressure parts across Wellhead Control Panels (WHCP), API 6A Christmas Trees, and Chemical Injection Skids.
         </p>
       </div>
     </section>
@@ -96,30 +80,84 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__text">
-            <h2 class="section-heading">Maintenance Packages</h2>
+            <h2 class="section-heading">Maintenance &amp; Part Repair Packages</h2>
+            <p class="section-lead">
+              Every assembly is torn down to individual working components—lapping seats, renewing stem packing and actuator seals, calibrating pilots and metering pumps, and pressure-testing prior to recommissioning.
+            </p>
           </div>
         </div>
 
         <div class="equipment-stack">
+          <!-- 01 WHCP Servicing -->
           <article id="whcp-service" class="equipment-card">
-            <div class="equipment-card__media">
-              <img src="assets/images/whcp-panel.jpg" alt="Wellhead Control Panel maintenance" loading="lazy" />
+            <div class="equipment-card__media equipment-card__media--gallery" data-service-gallery="whcp">
+              <div class="service-main-photo">
+                <img
+                  id="whcpMainPhoto"
+                  src="assets/images/maintenance/whcp-cabinet-hydraulic.jpg?v=20261211"
+                  alt="Hydraulic Wellhead Control Panel cabinet with LG-1 reservoir gauge, manual hand pump and Pressure Tech regulator"
+                  loading="lazy"
+                />
+              </div>
+              <div class="service-thumbs-row" role="group" aria-label="Wellhead Control Panel maintenance photos">
+                <button
+                  type="button"
+                  class="service-thumb is-active"
+                  data-target="whcpMainPhoto"
+                  data-src="assets/images/maintenance/whcp-cabinet-hydraulic.jpg?v=20261211"
+                  data-alt="Hydraulic Wellhead Control Panel cabinet with LG-1 reservoir gauge, manual hand pump and Pressure Tech regulator"
+                  aria-label="View hydraulic WHCP cabinet photo"
+                >
+                  <img src="assets/images/maintenance/whcp-cabinet-hydraulic.jpg?v=20261211" alt="Hydraulic WHCP cabinet" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="service-thumb"
+                  data-target="whcpMainPhoto"
+                  data-src="assets/images/maintenance/whcp-valve-manifold.jpg?v=20261211"
+                  data-alt="Internal 10,000 PSI WHCP needle and ball valves, gauges and hydraulic tubing manifold"
+                  aria-label="View internal WHCP valve manifold photo"
+                >
+                  <img src="assets/images/maintenance/whcp-valve-manifold.jpg?v=20261211" alt="WHCP valve manifold internals" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="service-thumb"
+                  data-target="whcpMainPhoto"
+                  data-src="assets/images/maintenance/whcp-multiwell-cabinet.jpg?v=20261211"
+                  data-alt="Multi-well WHCP stainless steel enclosure with pressure transmitters, pilot blocks and isolation manifolds"
+                  aria-label="View multi-well WHCP ESD cabinet photo"
+                >
+                  <img src="assets/images/maintenance/whcp-multiwell-cabinet.jpg?v=20261211" alt="Multi-well WHCP cabinet" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="service-thumb"
+                  data-target="whcpMainPhoto"
+                  data-src="assets/images/maintenance/whcp-esd-pushpull.jpg?v=20261211"
+                  alt="Field remote manual ESD push-pull 3-way pilot valve with stainless steel impulse tubing"
+                  aria-label="View field ESD push-pull pilot valve photo"
+                >
+                  <img src="assets/images/maintenance/whcp-esd-pushpull.jpg?v=20261211" alt="Field ESD push-pull valve" loading="lazy" />
+                </button>
+              </div>
             </div>
+
             <div class="equipment-card__body">
               <div>
                 <h3 class="equipment-card__title">Wellhead Control Panel (WHCP) Servicing</h3>
                 <p class="equipment-card__desc">
-                  Inspection, hydraulic flushing, pilot calibration, and safety shutdown loop testing for surface control panels.
+                  Complete maintenance and internal part repair for hydraulic and pneumatic ESD/PSD control panels—covering single-well cabinets, multi-well transmitter matrices, hydraulic reservoir circuits, and wellpad manual shutdown stations.
                 </p>
                 <ul class="equipment-list">
-                  <li>ESD, PSD, and fusible loop verification</li>
-                  <li>Hi-Lo pressure sensor calibration</li>
-                  <li>Accumulator nitrogen pre-charging</li>
-                  <li>Tubing and compression fitting checks</li>
+                  <li>Pressure Tech regulator rebuilds, Hi-Lo pilot calibration &amp; 2,520 PSI relief setting</li>
+                  <li>Manual hydraulic hand pumps (B-1), LG-1 tank sight gauges &amp; breather servicing</li>
+                  <li>10,000 PSI barstock needle, ball &amp; 3-way relay valve seat/stem repacking</li>
+                  <li>ESD push-pull manual shutdown valves, pressure transmitters, N2 pre-charging &amp; 316L tubing</li>
                 </ul>
               </div>
               <div class="equipment-card__footer">
-                <span class="spec-note">Onshore &amp; Workshop Testing</span>
+                <span class="spec-note">Hydraulic &amp; Pneumatic ESD/PSD (Up to 15,000 PSI)</span>
                 <a href="request-service.html?equipment=Wellhead+Control+Panel+(WHCP)" class="text-link">
                   Request WHCP Service &#8594;
                 </a>
@@ -127,25 +165,56 @@
             </div>
           </article>
 
+          <!-- 02 Christmas Tree Maintenance & Overhaul -->
           <article id="tree-service" class="equipment-card">
-            <div class="equipment-card__media">
-              <img src="assets/images/christmas-tree.jpg" alt="Christmas Tree assembly servicing" loading="lazy" />
+            <div class="equipment-card__media equipment-card__media--gallery" data-service-gallery="tree">
+              <div class="service-main-photo">
+                <img
+                  id="treeMainPhoto"
+                  src="assets/images/maintenance/tree-wellhead-ssv.jpg?v=20261211"
+                  alt="Onshore API 6A Christmas Tree with master, wing gate valves and vertical SSV actuator cylinder"
+                  loading="lazy"
+                />
+              </div>
+              <div class="service-thumbs-row service-thumbs-row--two" role="group" aria-label="Christmas Tree and safety valve maintenance photos">
+                <button
+                  type="button"
+                  class="service-thumb is-active"
+                  data-target="treeMainPhoto"
+                  data-src="assets/images/maintenance/tree-wellhead-ssv.jpg?v=20261211"
+                  data-alt="Onshore API 6A Christmas Tree with master, wing gate valves and vertical SSV actuator cylinder"
+                  aria-label="View onshore Christmas Tree and SSV actuator photo"
+                >
+                  <img src="assets/images/maintenance/tree-wellhead-ssv.jpg?v=20261211" alt="Onshore API 6A Christmas Tree" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="service-thumb"
+                  data-target="treeMainPhoto"
+                  data-src="assets/images/maintenance/tree-sssv-safety-valves.jpg?v=20261211"
+                  alt="5,000 PSI WP safety valve assemblies undergoing inspection and ferrule seal kit preparation"
+                  aria-label="View 5,000 PSI safety valve body overhaul photo"
+                >
+                  <img src="assets/images/maintenance/tree-sssv-safety-valves.jpg?v=20261211" alt="5,000 PSI safety valve bodies" loading="lazy" />
+                </button>
+              </div>
             </div>
+
             <div class="equipment-card__body">
               <div>
                 <h3 class="equipment-card__title">Christmas Tree Maintenance &amp; Overhaul</h3>
                 <p class="equipment-card__desc">
-                  Valve inspection, cavity greasing, actuator seal replacement, and body/seat hydrostatic pressure testing.
+                  Onshore wellhead teardown, workshop gate/seat refurbishment, and hydrostatic hold testing across API 6A Christmas Tree gate valves, positive/adjustable chokes, vertical SSV actuators, and completion safety valve assemblies.
                 </p>
                 <ul class="equipment-list">
-                  <li>Master, wing, and swab valve overhaul</li>
-                  <li>SSV / USV actuator stroke verification</li>
-                  <li>Hydrostatic body and seat testing</li>
-                  <li>Choke and flange gasket servicing</li>
+                  <li>Master, wing &amp; swab gate valve disassembly, gate/seat lapping &amp; ACME stem repair</li>
+                  <li>Vertical SSV / USV hydraulic actuator seal kits, bonnet repacking &amp; stroke verification</li>
+                  <li>Choke bean/cage trim servicing, cavity flushing &amp; high-pressure body greasing</li>
+                  <li>5,000 PSI safety valve (SSSV) ferrule/seal checks, ring gaskets &amp; 15K hydro testing</li>
                 </ul>
               </div>
               <div class="equipment-card__footer">
-                <span class="spec-note">API 6A Procedures</span>
+                <span class="spec-note">API 6A Gate Valves, Chokes &amp; SSV Actuators</span>
                 <a href="request-service.html?equipment=Christmas+Tree+Assembly" class="text-link">
                   Request Tree Service &#8594;
                 </a>
@@ -153,25 +222,31 @@
             </div>
           </article>
 
+          <!-- 03 Chemical Injection Skid Servicing -->
           <article id="skid-service" class="equipment-card">
             <div class="equipment-card__media">
-              <img src="assets/images/chemical-skid.jpg" alt="Chemical Injection Skid servicing" loading="lazy" />
+              <img
+                src="assets/images/maintenance/skid-yellow-dosing-units.jpg?v=20261211"
+                alt="Modular yellow steel-frame Chemical Injection Skids with stainless dosing vessels and flanged headers"
+                loading="lazy"
+              />
             </div>
+
             <div class="equipment-card__body">
               <div>
                 <h3 class="equipment-card__title">Chemical Injection Skid Servicing</h3>
                 <p class="equipment-card__desc">
-                  Metering pump overhaul, cylinder drawdown calibration, relief valve bench testing, and tubing leak repair.
+                  Component-level overhaul and flow calibration for modular chemical injection and dosing skids—restoring metering pump accuracy, seal integrity, pulsation control, and high-pressure injection valve sealing.
                 </p>
                 <ul class="equipment-list">
-                  <li>Metering pump diaphragm and plunger service</li>
-                  <li>Graduated pot flow calibration</li>
-                  <li>PRV, check, and needle valve repair</li>
-                  <li>Pulsation dampener charging</li>
+                  <li>API 675 pneumatic &amp; electric metering pump diaphragm, plunger &amp; gland rebuilds</li>
+                  <li>Graduated calibration pot / cylinder drawdown flow checks &amp; sight glass repair</li>
+                  <li>Suction/discharge check ball &amp; seat servicing, Y-strainer cleaning &amp; PRV bench testing</li>
+                  <li>316L flanged dosing manifolds, pulsation dampener charging, needle &amp; ball valves</li>
                 </ul>
               </div>
               <div class="equipment-card__footer">
-                <span class="spec-note">Methanol &amp; Inhibitor Skids</span>
+                <span class="spec-note">Chemical Injection Skids &amp; Metering Pump Calibration</span>
                 <a href="request-service.html?equipment=Chemical+Injection+Skid" class="text-link">
                   Request Skid Service &#8594;
                 </a>
@@ -191,33 +266,17 @@
         <div>
           <img src="assets/images/jmcp-valves-logo.png" alt="JMCP Valves" class="footer-logo" />
           <p class="footer-blurb">
-            JMCP Valves is an industrial supplier and maintenance specialist for surface wellhead safety systems—handling new equipment builds, valve refurbishment, hydrostatic body/seat pressure testing up to 15,000 PSI, and scheduled field preventive maintenance.
+            JMCP Valves is a dedicated maintenance and part-repair specialist for surface wellhead safety systems—handling Wellhead Control Panel, API 6A Christmas Tree, and Chemical Injection Skid overhaul, internal component repair, hydrostatic pressure testing up to 15,000 PSI, and scheduled field preventive maintenance.
           </p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Products</h3>
-          <ul class="footer-list footer-list--two-col">
-            <li><a href="valve-details.html?valve=needle">Needle Valves</a></li>
-            <li><a href="valve-details.html?valve=ball">Ball Valves</a></li>
-            <li><a href="valve-details.html?valve=check">Check Valves</a></li>
-            <li><a href="valve-details.html?valve=dbb">DBB Valves</a></li>
-            <li><a href="valve-details.html?valve=sbb">SBB Valves</a></li>
-            <li><a href="valve-details.html?valve=gate">Gate Valves</a></li>
-            <li><a href="valve-details.html?valve=globe">Globe Valves</a></li>
-            <li><a href="valve-details.html?valve=butterfly">Butterfly Valves</a></li>
-            <li><a href="valve-details.html?valve=control">Control Valves</a></li>
-            <li><a href="products.html">All Products &#8594;</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer-heading">Supply &amp; Maintenance Scope</h3>
+          <h3 class="footer-heading">Maintenance &amp; Repair Scope</h3>
           <ul class="footer-list">
             <li><a href="services.html#whcp-service">Wellhead Control Panels (Hydraulic &amp; Pneumatic ESD/PSD)</a></li>
             <li><a href="services.html#tree-service">API 6A Christmas Tree Gate Valves, Chokes &amp; SSV Actuators</a></li>
             <li><a href="services.html#skid-service">Chemical Injection Skids &amp; Metering Pump Calibration</a></li>
-            <li><a href="products.html">316 / 316L Stainless Needle, DBB &amp; SBB Instrumentation Valves</a></li>
+            <li><a href="request-service.html">Request Component Overhaul or Field Service &#8594;</a></li>
           </ul>
         </div>
 
@@ -232,7 +291,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/manifold-3d.js?v=20261209"></script>
-  <script src="assets/js/app.js?v=20261209"></script>
+  <script src="assets/js/manifold-3d.js?v=20261211"></script>
+  <script src="assets/js/app.js?v=20261211"></script>
 </body>
 </html>

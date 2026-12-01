@@ -650,10 +650,10 @@ textarea {
   max-width: 58ch;
 }
 
-/* Hero — Left-aligned Editorial Layout with Animated Piping Canvas */
+/* Hero — Left-aligned Editorial Layout with Animated WHCP Calibration Video */
 .hero {
   position: relative;
-  min-height: 440px;
+  min-height: 460px;
   display: flex;
   align-items: flex-end;
   background-color: var(--bg-darker);
@@ -670,7 +670,7 @@ textarea {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.35;
+  opacity: 0.92;
 }
 
 .hero__video {
@@ -692,6 +692,7 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   opacity: 0;
   transform: scale(1) translate3d(0, 0, 0);
   transition: opacity 1.1s ease, transform 4.6s linear;
@@ -700,14 +701,35 @@ textarea {
 
 .hero__fallback-slide.is-visible {
   opacity: 1;
-  transform: scale(1.14) translate3d(-2%, -1%, 0);
+  transform: scale(1.1) translate3d(-1.5%, -0.8%, 0);
 }
 
 .hero__overlay {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background-color: rgba(9, 13, 20, 0.44);
+  background: linear-gradient(
+    95deg,
+    rgba(6, 10, 17, 0.86) 0%,
+    rgba(6, 10, 17, 0.64) 48%,
+    rgba(6, 10, 17, 0.18) 100%
+  );
+}
+
+@media (max-width: 760px) {
+  .hero__bg,
+  .hero__video,
+  .hero__fallback-slide {
+    object-position: 74% center;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 10, 17, 0.56) 0%,
+      rgba(6, 10, 17, 0.84) 100%
+    );
+  }
 }
 
 .hero__content {

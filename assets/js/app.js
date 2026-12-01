@@ -171,7 +171,7 @@
       heroBgVideo.addEventListener("loadeddata", startHeroVideo, { once: true });
       startHeroVideo();
 
-      // Guarantee continuous multi-scene hero motion if browser codec or host stalls playback
+      // Guarantee smooth hero visual motion using only the new WHCP bay backdrop if video codec stalls
       const activateMultiSceneFallback = () => {
         if (fallbackActive || prefersReduced || videoConfirmedPlaying) return;
         const heroSection = heroBgVideo.parentElement;
@@ -179,11 +179,8 @@
         fallbackActive = true;
         heroBgVideo.style.display = "none";
         const sources = [
-          "assets/images/hero-industrial.jpg",
-          "assets/images/maintenance/whcp-cabinet-hydraulic.jpg",
-          "assets/images/maintenance/tree-wellhead-ssv.jpg",
-          "assets/images/maintenance/skid-yellow-dosing-units.jpg",
-          "assets/images/maintenance/whcp-multiwell-cabinet.jpg",
+          "assets/images/hero-whcp-bay.jpg?v=20261213",
+          "assets/images/hero-tree-bay.jpg?v=20261213",
         ];
         const overlayEl = heroSection.querySelector(".hero__overlay");
         fallbackImgs = sources.map((src, idx) => {
@@ -203,7 +200,7 @@
           cur = (cur + 1) % fallbackImgs.length;
           void fallbackImgs[cur].offsetWidth;
           fallbackImgs[cur].classList.add("is-visible");
-        }, 4200);
+        }, 5200);
       };
 
       heroBgVideo.addEventListener("error", activateMultiSceneFallback);
@@ -414,8 +411,8 @@
         num: "01",
         title: "Wellhead Control Panel (WHCP) Servicing",
         p1: "JMCP Valves repairs and maintains single-well and multi-well 316 stainless steel control panels rated up to 15,000 PSI hydraulic and 150 PSI pneumatic operating pressure.",
-        p2: "Component servicing covers Pressure Tech regulators, hydraulic hand pumps, LG-1 tank gauges, 10,000 PSI needle/ball isolation valves, ESD push-pull pilots, pressure transmitters, 3-way relays, and nitrogen accumulator charging.",
-        img: "assets/images/maintenance/whcp-cabinet-hydraulic.jpg?v=20261210",
+        p2: "Component servicing covers high-pressure hydraulic regulators, hydraulic hand pumps, LG-1 tank gauges, 10,000 PSI needle/ball isolation valves, ESD push-pull pilots, pressure transmitters, 3-way relays, and nitrogen accumulator charging.",
+        img: "assets/images/maintenance/whcp-cabinet-hydraulic.jpg?v=20261213",
         alt: "Hydraulic Wellhead Control Panel cabinet internals inside maintenance bay",
       },
       {
@@ -423,7 +420,7 @@
         title: "Christmas Tree Maintenance & Overhaul",
         p1: "Our technicians service API 6A surface wellhead equipment rated from 2,000 PSI to 15,000 PSI across master, wing, swab, and choke valve assemblies.",
         p2: "Component repair includes gate and seat lapping, ACME stem & bonnet repacking, vertical SSV/USV actuator seal rebuilding, 5,000 PSI safety valve (SSSV) ferrule & seal checks, cavity flushing, and witnessed hydrostatic hold tests.",
-        img: "assets/images/maintenance/tree-wellhead-ssv.jpg?v=20261210",
+        img: "assets/images/maintenance/tree-wellhead-ssv.jpg?v=20261213",
         alt: "Onshore API 6A Christmas Tree assembly with vertical SSV actuator and gate valves",
       },
       {
@@ -431,7 +428,7 @@
         title: "Chemical Injection Skid Servicing",
         p1: "Component-level overhaul and calibration for modular 316L stainless steel dosing skids handling methanol, corrosion inhibitor, scale inhibitor, and demulsifiers.",
         p2: "We rebuild API 675 pneumatic and electric metering pump diaphragms and plungers, verify graduated pot drawdown flow, charge pulsation dampeners, clean strainers, and test check, needle, and PRV relief valves.",
-        img: "assets/images/maintenance/skid-yellow-dosing-units.jpg?v=20261210",
+        img: "assets/images/maintenance/skid-yellow-dosing-units.jpg?v=20261213",
         alt: "Modular yellow-frame Chemical Injection Skids with stainless dosing vessels and headers",
       },
     ];
